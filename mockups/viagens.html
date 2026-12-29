@@ -193,6 +193,19 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .optional-tag {
+    margin-left: auto;
+    height: 16px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #e7eaee;
+    color: #4d565f;
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    display: inline-flex;
+    align-items: center;
+  }
   .field-row { display: flex; gap: 8px; }
   .field-row .field { flex: 1; }
   .field-row .field.wide { flex: 1.45; }
@@ -557,7 +570,7 @@
     <div class="intro">
       <div>
         <h2>Registro da viagem</h2>
-        <p>Preencha os detalhes da rota e anexe os comprovantes.</p>
+        <p>Preencha os detalhes da rota. Anexar fotos é opcional.</p>
       </div>
       <span class="step-badge">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -637,19 +650,21 @@
       <div class="fc-head">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
         <span class="fc-title">Comprovantes</span>
+        <span class="optional-tag">OPCIONAL</span>
       </div>
+      <div class="helper" style="margin-top:0;margin-bottom:6px;padding-left:0">Adicione os prints da viagem se quiser. Nenhuma foto é obrigatória.</div>
       <div class="attach-row">
         <div class="attach">
           <span class="tick">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
-          <span>Paradas *<span class="sub">print anexado</span></span>
+          <span>Paradas<span class="sub">print anexado</span></span>
         </div>
         <div class="attach">
           <span class="tick">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
-          <span>Rota *<span class="sub">print anexado</span></span>
+          <span>Rota<span class="sub">print anexado</span></span>
         </div>
       </div>
       <div class="attach-extra">
