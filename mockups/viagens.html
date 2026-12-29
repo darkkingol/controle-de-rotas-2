@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>Mockup — Viagens | Controle de Rotas</title>
+<style>
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/barlow-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: block; src: url('fonts/barlow-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-800.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-condensed-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-condensed-800.woff2') format('woff2'); }
+
+  :root {
+    --asphalt-950: #0c0f12;
+    --asphalt-900: #13171c;
+    --asphalt-800: #1b2128;
+    --asphalt-700: #283039;
+    --paper: #f4f1e9;
+    --card: #fffdf8;
+    --ink: #14181c;
+    --muted: #5f6770;
+    --line: #d8d2c5;
+    --field: #f2eee4;
+    --field-line: #ddd6c8;
+    --yellow: #ffc72c;
+    --yellow-deep: #e6ac08;
+    --lane: #f7f5ef;
+    --green: #1f8f55;
+    --red: #c9302c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 412px;
+    height: 910px;
+    overflow: hidden;
+    background: var(--asphalt-950);
+  }
+
+  body {
+    font-family: 'Barlow', 'Segoe UI', sans-serif;
+    color: var(--lane);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font: inherit; color: inherit; background: none; border: 0; }
+
+  .screen {
+    position: relative;
+    width: 412px;
+    height: 910px;
+    overflow: hidden;
+    background:
+      radial-gradient(95% 28% at 96% 0%, rgba(255, 199, 44, 0.14) 0%, rgba(255, 199, 44, 0) 70%),
+      linear-gradient(180deg, #101419 0%, var(--asphalt-950) 40%);
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    height: 28px;
+    padding: 9px 24px 0 26px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .status-time { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; }
+  .status-icons { display: flex; align-items: center; gap: 5px; }
+
+  /* APP BAR */
+  .appbar {
+    height: 54px;
+    padding: 0 18px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .menu-btn {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+    color: var(--lane);
+  }
+  .appbar-title { flex: 1; min-width: 0; }
+  .kicker {
+    display: block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .appbar h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    line-height: 26px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  /* MAIN */
+  main {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .intro h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    color: var(--lane);
+  }
+  .intro p {
+    margin-top: 1px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #9aa4ad;
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: rgba(255, 199, 44, 0.14);
+    border: 1px solid rgba(255, 199, 44, 0.25);
+    color: var(--yellow);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* FORM CARDS */
+  .form-card {
+    position: relative;
+    margin-bottom: 7px;
+    padding: 9px 11px 10px;
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--ink);
+  }
+  .form-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--yellow);
+  }
+  .fc-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .fc-head svg { color: #9a6b00; }
+  .fc-title {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field-row { display: flex; gap: 8px; }
+  .field-row .field { flex: 1; }
+  .field-row .field.wide { flex: 1.45; }
+  .field {
+    position: relative;
+    min-width: 0;
+    height: 44px;
+    padding: 6px 10px 5px;
+    border-radius: 10px;
+    background: var(--field);
+    border: 1px solid var(--field-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .field.focus {
+    background: #fffdf6;
+    border-color: var(--yellow-deep);
+    box-shadow: 0 0 0 2px rgba(255, 199, 44, 0.22);
+  }
+  .field-label {
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #8a8275;
+    line-height: 9px;
+  }
+  .field-value {
+    margin-top: 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field-value.placeholder { color: #9c968a; font-weight: 500; }
+  .field-value em { font-style: normal; color: #9c968a; font-weight: 500; }
+  .field-icon {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    margin-top: -8px;
+    color: #9a6b00;
+  }
+  .field.suffix .field-value { padding-right: 26px; }
+  .suffix-unit {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #8a8275;
+  }
+  .helper {
+    margin-top: 5px;
+    padding-left: 2px;
+    font-size: 8.5px;
+    line-height: 11px;
+    font-weight: 500;
+    color: #8a8275;
+  }
+  .helper b { color: #7a5a00; font-weight: 700; }
+
+  /* ATTACHMENTS */
+  .attach-row { display: flex; gap: 8px; }
+  .attach {
+    flex: 1;
+    height: 42px;
+    padding: 0 9px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #eef7f1;
+    border: 1px solid #b9e3c8;
+    color: #17693d;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .attach .tick {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 6px;
+    background: var(--green);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .attach .sub {
+    display: block;
+    font-size: 8px;
+    font-weight: 600;
+    color: #4c7d61;
+    letter-spacing: 0.2px;
+  }
+  .attach.required {
+    background: #fff8e3;
+    border: 1px dashed #d9ab2e;
+    color: #6e5200;
+  }
+  .attach.required .tick {
+    background: rgba(230, 172, 8, 0.2);
+    color: #8a6500;
+  }
+  .attach.required .sub { color: #8a7433; }
+  .attach-extra {
+    margin-top: 8px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px dashed #cfc7b7;
+    background: #faf7ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #7a7468;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  /* ACTIONS */
+  .btn-primary {
+    margin-top: 2px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 22px rgba(230, 172, 8, 0.25);
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-secondary {
+    flex: 1;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--asphalt-700);
+    background: var(--asphalt-800);
+    color: #d7dce1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-ghost {
+    flex: 1;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid rgba(229, 138, 130, 0.28);
+    background: rgba(201, 48, 44, 0.1);
+    color: #f0a8a1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* RECENT TRIPS */
+  .section-head {
+    margin-top: 12px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .see-all {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--yellow);
+  }
+  .trip-card {
+    position: relative;
+    padding: 10px 11px 10px 13px;
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .trip-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--yellow);
+  }
+  .trip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .trip-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .trip-city {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trip-value {
+    text-align: right;
+    flex: none;
+  }
+  .trip-value small {
+    display: block;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+  .trip-value b {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #7a5a00;
+  }
+  .trip-chips {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 21px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: #f2eee4;
+    border: 1px solid #e0d9ca;
+    color: #4d565f;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .tchip svg { color: #8a5f00; }
+  .tchip.attach { margin-left: auto; background: #eef7f1; border-color: #c4e6d0; color: #1e6b45; }
+  .tchip.attach svg { color: #1f8f55; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 74px;
+    padding: 7px 38px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: #0f1317;
+    border-top: 1px solid #1f262e;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .nav-item {
+    width: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #8f99a3;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .nav-icon {
+    width: 44px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .nav-item.active { color: var(--yellow); font-weight: 700; }
+  .nav-item.active .nav-icon {
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    box-shadow: 0 4px 12px rgba(230, 172, 8, 0.25);
+  }
+  .gesture-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 118px;
+    height: 4px;
+    margin-left: -59px;
+    border-radius: 99px;
+    background: #e9ecef;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 17 12" fill="none"><rect x="0" y="8" width="3" height="4" rx="0.8" fill="#f7f5ef"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="0.8" fill="#f7f5ef"/><rect x="9" y="3" width="3" height="9" rx="0.8" fill="#f7f5ef"/><rect x="13.5" y="0" width="3" height="12" rx="0.8" fill="#f7f5ef" opacity="0.45"/></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" fill="none"><path d="M1 4.2C3 2.4 5.4 1.5 8 1.5C10.6 1.5 13 2.4 15 4.2" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 6.7C4.7 5.5 6.2 4.9 8 4.9C9.8 4.9 11.3 5.5 12.6 6.7" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10" r="1.5" fill="#f7f5ef"/></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f7f5ef" stroke-width="1.4"/><rect x="2.7" y="2.7" width="15.2" height="6.6" rx="1.6" fill="#f7f5ef"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#f7f5ef"/></svg>
+    </span>
+  </div>
+
+  <!-- APP BAR -->
+  <header class="appbar">
+    <button class="menu-btn" aria-label="Abrir menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="appbar-title">
+      <span class="kicker">REGISTRO DE ROTAS</span>
+      <h1>Viagens</h1>
+    </div>
+    <div class="brand-mark">
+      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect width="44" height="44" rx="13" fill="#1e252d"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#ffc72c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#1e252d" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <circle cx="12.5" cy="13.6" r="3" fill="#f7f5ef"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h2>Registro da viagem</h2>
+        <p>Preencha os detalhes da rota e anexe os comprovantes.</p>
+      </div>
+      <span class="step-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        NOVA
+      </span>
+    </div>
+
+    <!-- DETALHES -->
+    <section class="form-card">
+      <div class="fc-head">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span class="fc-title">Detalhes da viagem</span>
+      </div>
+      <div class="field-row">
+        <div class="field wide focus">
+          <span class="field-label">Data da viagem</span>
+          <span class="field-value">30/12/2026</span>
+          <span class="field-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+        </div>
+        <div class="field wide">
+          <span class="field-label">Cidade / local da rota</span>
+          <span class="field-value">Cidade</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISTÂNCIA -->
+    <section class="form-card">
+      <div class="fc-head">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <span class="fc-title">Distância e paradas</span>
+      </div>
+      <div class="field-row">
+        <div class="field suffix">
+          <span class="field-label">Quilômetros</span>
+          <span class="field-value">180</span>
+          <span class="suffix-unit">KM</span>
+        </div>
+        <div class="field suffix">
+          <span class="field-label">Total de paradas</span>
+          <span class="field-value">14</span>
+          <span class="suffix-unit">PAR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESPESAS -->
+    <section class="form-card">
+      <div class="fc-head">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span class="fc-title">Despesas e adicionais</span>
+      </div>
+      <div class="field-row">
+        <div class="field suffix">
+          <span class="field-label">Abastecimento</span>
+          <span class="field-value">95,00</span>
+          <span class="suffix-unit">R$</span>
+        </div>
+        <div class="field suffix">
+          <span class="field-label">Gastos extras</span>
+          <span class="field-value">10,00</span>
+          <span class="suffix-unit">R$</span>
+        </div>
+      </div>
+      <div class="field suffix" style="margin-top:8px">
+        <span class="field-label">Adicional de feriado</span>
+        <span class="field-value placeholder">—</span>
+        <span class="suffix-unit">R$</span>
+      </div>
+      <div class="helper">Feriados reconhecidos começam em <b>R$ 40,00</b>; o valor pode ser ajustado.</div>
+    </section>
+
+    <!-- COMPROVANTES -->
+    <section class="form-card">
+      <div class="fc-head">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <span class="fc-title">Comprovantes</span>
+      </div>
+      <div class="attach-row">
+        <div class="attach">
+          <span class="tick">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Paradas *<span class="sub">print anexado</span></span>
+        </div>
+        <div class="attach">
+          <span class="tick">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>Rota *<span class="sub">print anexado</span></span>
+        </div>
+      </div>
+      <div class="attach-extra">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+        Anexo extra (opcional)
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <button class="btn-primary">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      FINALIZAR VIAGEM
+    </button>
+    <div class="btn-row">
+      <button class="btn-secondary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        SALVAR RASCUNHO
+      </button>
+      <button class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg>
+        NÃO TRABALHEI
+      </button>
+    </div>
+
+    <!-- RECENT -->
+    <div class="section-head">
+      <h2>Viagens cadastradas</h2>
+      <span class="see-all">VER TODAS (22) ›</span>
+    </div>
+    <div class="trip-card">
+      <div class="trip-top">
+        <div style="min-width:0">
+          <div class="trip-date">30/12/2026</div>
+          <div class="trip-city">Cidade • rota registrada</div>
+        </div>
+        <div class="trip-value">
+          <small>PREVISTO</small>
+          <b>R$ 339,10</b>
+        </div>
+      </div>
+      <div class="trip-chips">
+        <span class="tchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          180 km
+        </span>
+        <span class="tchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          14 paradas
+        </span>
+        <span class="tchip attach">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          2 anexos
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      </span>
+      <span>Início</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      </span>
+      <span>Viagens</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg>
+      </span>
+      <span>Recibos</span>
+    </div>
+  </nav>
+  <div class="gesture-bar"></div>
+</div>
+</body>
+</html>
