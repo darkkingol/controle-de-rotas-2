@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>Mockup — Início | Controle de Rotas</title>
+<style>
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/barlow-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: block; src: url('fonts/barlow-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-800.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-condensed-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-condensed-800.woff2') format('woff2'); }
+
+  :root {
+    --asphalt-950: #0c0f12;
+    --asphalt-900: #13171c;
+    --asphalt-800: #1b2128;
+    --asphalt-700: #283039;
+    --paper: #f4f1e9;
+    --card: #fffdf8;
+    --ink: #14181c;
+    --muted: #5f6770;
+    --line: #d8d2c5;
+    --yellow: #ffc72c;
+    --yellow-deep: #e6ac08;
+    --lane: #f7f5ef;
+    --blue: #3f97d1;
+    --green: #8be3ad;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 412px;
+    height: 915px;
+    overflow: hidden;
+    background: var(--asphalt-950);
+  }
+
+  body {
+    font-family: 'Barlow', 'Segoe UI', sans-serif;
+    color: var(--lane);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font: inherit; color: inherit; background: none; border: 0; }
+
+  .screen {
+    position: relative;
+    width: 412px;
+    height: 915px;
+    overflow: hidden;
+    background:
+      radial-gradient(95% 34% at 96% 0%, rgba(255, 199, 44, 0.14) 0%, rgba(255, 199, 44, 0) 70%),
+      linear-gradient(180deg, #101419 0%, var(--asphalt-950) 42%);
+  }
+
+  /* ---------- STATUS BAR ---------- */
+  .status-bar {
+    height: 28px;
+    padding: 9px 24px 0 26px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .status-time { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; }
+  .status-icons { display: flex; align-items: center; gap: 5px; }
+
+  /* ---------- APP BAR ---------- */
+  .appbar {
+    height: 54px;
+    padding: 0 18px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .menu-btn {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+    color: var(--lane);
+  }
+  .appbar-title { flex: 1; min-width: 0; }
+  .kicker {
+    display: block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .appbar h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    line-height: 26px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ---------- MAIN ---------- */
+  main {
+    padding: 2px 16px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .period-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+  }
+  .month-btn {
+    height: 34px;
+    padding: 0 11px 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 11px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+    color: var(--lane);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .month-btn svg { color: var(--yellow); }
+  .month-btn .chev { color: #9aa3ac; }
+  .period-note {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #8f99a3;
+    letter-spacing: 0.2px;
+  }
+
+  .segmented {
+    margin-top: 6px;
+    height: 34px;
+    padding: 3px;
+    display: flex;
+    gap: 3px;
+    border-radius: 12px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+  }
+  .seg {
+    flex: 1;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #a8b0b8;
+    line-height: 26px;
+    text-align: center;
+  }
+  .seg.active {
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 2px 7px rgba(230, 172, 8, 0.28);
+  }
+
+  /* ---------- PROFIT CARD ---------- */
+  .profit-card {
+    position: relative;
+    margin-top: 10px;
+    height: 96px;
+    padding: 13px 16px 12px;
+    border-radius: 19px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd75a 0%, var(--yellow) 54%, #f2b70f 100%);
+    color: var(--ink);
+    box-shadow: 0 12px 26px rgba(230, 172, 8, 0.22);
+  }
+  .profit-road {
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    width: 180px;
+    height: 116px;
+    opacity: 0.16;
+  }
+  .profit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .profit-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    color: rgba(20, 24, 28, 0.7);
+  }
+  .profit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 7px;
+    background: rgba(20, 24, 28, 0.12);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: rgba(20, 24, 28, 0.78);
+  }
+  .profit-value {
+    position: relative;
+    z-index: 1;
+    margin-top: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 35px;
+    line-height: 35px;
+    letter-spacing: 0.2px;
+  }
+  .profit-sub {
+    position: relative;
+    z-index: 1;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(20, 24, 28, 0.72);
+    white-space: nowrap;
+  }
+
+  /* ---------- MONEY CARDS ---------- */
+  .money-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+  }
+  .money-card {
+    position: relative;
+    flex: 1;
+    height: 60px;
+    padding: 10px 11px 9px 14px;
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .money-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    bottom: 11px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--yellow);
+  }
+  .money-card.expense::before { background: #d35044; }
+  .mc-top { display: flex; align-items: center; gap: 5px; }
+  .mc-top svg { color: #9a6b00; }
+  .expense .mc-top svg { color: #c44338; }
+  .mc-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mc-value {
+    margin-top: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+  .money-card.expense .mc-value { color: #a52e25; }
+
+  /* ---------- BONUS STRIP ---------- */
+  .bonus-strip {
+    margin-top: 8px;
+    height: 34px;
+    padding: 0 10px 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 11px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+  }
+  .bonus-icon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: rgba(255, 199, 44, 0.14);
+    color: var(--yellow);
+  }
+  .bonus-text {
+    flex: 1;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: #d7dce1;
+    white-space: nowrap;
+  }
+  .bonus-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--yellow);
+    letter-spacing: 0.2px;
+  }
+  .bonus-strip .chev { color: #8f99a3; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head {
+    margin-top: 10px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 20px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 21px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: rgba(46, 155, 95, 0.18);
+    border: 1px solid rgba(125, 224, 164, 0.25);
+    color: var(--green);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .section-head.compact { height: 20px; margin-top: 10px; }
+  .section-note {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #7f8992;
+  }
+
+  /* ---------- CHART CARD ---------- */
+  .chart-card {
+    margin-top: 6px;
+    height: 172px;
+    padding: 11px 12px 8px;
+    border-radius: 17px;
+    background: var(--card);
+    color: var(--ink);
+  }
+  .chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chart-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .chart-title span { font-weight: 500; color: var(--muted); font-size: 10.5px; }
+  .legend { display: flex; align-items: center; gap: 9px; }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .chart-svg { display: block; width: 100%; height: 132px; margin-top: 3px; }
+
+  /* ---------- METRIC GRID ---------- */
+  .metrics-grid {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric-card {
+    position: relative;
+    height: 90px;
+    padding: 9px 10px 8px;
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .metric-top { display: flex; align-items: flex-start; gap: 6px; }
+  .metric-label {
+    flex: 1;
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 10.5px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-height: 21px;
+  }
+  .metric-icon {
+    width: 21px;
+    height: 21px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #fff3d0;
+    color: #9a6b00;
+  }
+  .metric-icon.blue { background: #e3f1fb; color: #2674a8; }
+  .metric-icon.route { background: #fff0bf; color: #8a5f00; }
+  .metric-icon.stop { background: #e7f5ec; color: #1e7a4a; }
+  .metric-value {
+    margin-top: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 19px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .metric-detail {
+    margin-top: 3px;
+    font-size: 9px;
+    line-height: 11px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .metric-detail b { color: #8a5f00; font-weight: 700; }
+
+  /* ---------- BOTTOM NAV ---------- */
+  .bottom-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 74px;
+    padding: 7px 38px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: #0f1317;
+    border-top: 1px solid #1f262e;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .nav-item {
+    width: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #8f99a3;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .nav-icon {
+    width: 44px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .nav-item.active { color: var(--yellow); font-weight: 700; }
+  .nav-item.active .nav-icon {
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    box-shadow: 0 4px 12px rgba(230, 172, 8, 0.25);
+  }
+  .gesture-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 118px;
+    height: 4px;
+    margin-left: -59px;
+    border-radius: 99px;
+    background: #e9ecef;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- STATUS BAR (mockup only; real app uses system status bar) -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 17 12" fill="none"><rect x="0" y="8" width="3" height="4" rx="0.8" fill="#f7f5ef"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="0.8" fill="#f7f5ef"/><rect x="9" y="3" width="3" height="9" rx="0.8" fill="#f7f5ef"/><rect x="13.5" y="0" width="3" height="12" rx="0.8" fill="#f7f5ef" opacity="0.45"/></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" fill="none"><path d="M1 4.2C3 2.4 5.4 1.5 8 1.5C10.6 1.5 13 2.4 15 4.2" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 6.7C4.7 5.5 6.2 4.9 8 4.9C9.8 4.9 11.3 5.5 12.6 6.7" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10" r="1.5" fill="#f7f5ef"/></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f7f5ef" stroke-width="1.4"/><rect x="2.7" y="2.7" width="15.2" height="6.6" rx="1.6" fill="#f7f5ef"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#f7f5ef"/></svg>
+    </span>
+  </div>
+
+  <!-- APP BAR -->
+  <header class="appbar">
+    <button class="menu-btn" aria-label="Abrir menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="appbar-title">
+      <span class="kicker">DASHBOARD DE VIAGENS</span>
+      <h1>Início</h1>
+    </div>
+    <div class="brand-mark">
+      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect width="44" height="44" rx="13" fill="#1e252d"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#ffc72c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#1e252d" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <circle cx="12.5" cy="13.6" r="3" fill="#f7f5ef"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- PERIOD -->
+    <div class="period-row">
+      <button class="month-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Dezembro 2026</span>
+        <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="period-note">Período: mês atual</span>
+    </div>
+    <div class="segmented">
+      <span class="seg active">Total</span>
+      <span class="seg">1ª Quinzena</span>
+      <span class="seg">2ª Quinzena</span>
+    </div>
+
+    <!-- PROFIT -->
+    <section class="profit-card">
+      <svg class="profit-road" viewBox="0 0 180 116" fill="none" aria-hidden="true">
+        <path d="M8 118 C42 88 82 82 106 60 C126 42 120 16 176 4" stroke="#14181c" stroke-width="24" stroke-linecap="round"/>
+        <path d="M8 118 C42 88 82 82 106 60 C126 42 120 16 176 4" stroke="#ffd75a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 8"/>
+      </svg>
+      <div class="profit-top">
+        <span class="profit-label">LUCRO LÍQUIDO</span>
+        <span class="profit-pill">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          MÊS ATUAL
+        </span>
+      </div>
+      <div class="profit-value">R$ 5.270,00</div>
+      <div class="profit-sub">Faturamento bruto R$ 7.580,00 &nbsp;•&nbsp; Gastos R$ 2.310,00</div>
+    </section>
+
+    <!-- MONEY CARDS -->
+    <div class="money-row">
+      <div class="money-card">
+        <div class="mc-top">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>
+          <span class="mc-label">Faturamento bruto</span>
+        </div>
+        <div class="mc-value">R$ 7.580,00</div>
+      </div>
+      <div class="money-card expense">
+        <div class="mc-top">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/></svg>
+          <span class="mc-label">Despesas totais</span>
+        </div>
+        <div class="mc-value">R$ 2.310,00</div>
+      </div>
+    </div>
+
+    <!-- BONUS -->
+    <button class="bonus-strip">
+      <span class="bonus-icon">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </span>
+      <span class="bonus-text">Adicional de domingo e feriado</span>
+      <span class="bonus-value">R$ 120,00</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+
+    <!-- RENDIMENTO -->
+    <div class="section-head">
+      <h2>Rendimento</h2>
+      <span class="trend">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>
+        +9,9% vs. nov
+      </span>
+    </div>
+
+    <section class="chart-card">
+      <div class="chart-head">
+        <span class="chart-title">Ganhos x Gastos <span>• últimos 7 meses</span></span>
+        <span class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#f2b70f"></span>Ganhos</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#3f97d1"></span>Gastos</span>
+        </span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 364 132" fill="none" aria-hidden="true">
+        <!-- grid + y labels -->
+        <g stroke="#e3ded2" stroke-width="1">
+          <line x1="34" y1="12" x2="362" y2="12"/>
+          <line x1="34" y1="56" x2="362" y2="56"/>
+          <line x1="34" y1="100" x2="362" y2="100"/>
+        </g>
+        <g fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">
+          <text x="0" y="15">R$ 8 mil</text>
+          <text x="0" y="59">R$ 4 mil</text>
+          <text x="0" y="103">R$ 0</text>
+        </g>
+
+        <!-- Jun: 6.2 / 2.2 -->
+        <g>
+          <rect x="48" y="31.8" width="11" height="68.2" rx="3.5" fill="url(#barGain)"/>
+          <rect x="62.5" y="75.8" width="11" height="24.2" rx="3.5" fill="#3f97d1"/>
+          <text x="60.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Jun</text>
+        </g>
+        <!-- Jul: 6.8 / 2.4 -->
+        <g>
+          <rect x="94" y="25.2" width="11" height="74.8" rx="3.5" fill="url(#barGain)"/>
+          <rect x="108.5" y="73.6" width="11" height="26.4" rx="3.5" fill="#3f97d1"/>
+          <text x="106.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Jul</text>
+        </g>
+        <!-- Ago: 7.1 / 2.5 -->
+        <g>
+          <rect x="140" y="21.9" width="11" height="78.1" rx="3.5" fill="url(#barGain)"/>
+          <rect x="154.5" y="72.5" width="11" height="27.5" rx="3.5" fill="#3f97d1"/>
+          <text x="152.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Ago</text>
+        </g>
+        <!-- Set: 6.6 / 2.3 -->
+        <g>
+          <rect x="186" y="27.4" width="11" height="72.6" rx="3.5" fill="url(#barGain)"/>
+          <rect x="200.5" y="74.7" width="11" height="25.3" rx="3.5" fill="#3f97d1"/>
+          <text x="198.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Set</text>
+        </g>
+        <!-- Out: 7.4 / 2.6 -->
+        <g>
+          <rect x="232" y="18.6" width="11" height="81.4" rx="3.5" fill="url(#barGain)"/>
+          <rect x="246.5" y="71.4" width="11" height="28.6" rx="3.5" fill="#3f97d1"/>
+          <text x="244.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Out</text>
+        </g>
+        <!-- Nov: 6.9 / 2.42 -->
+        <g>
+          <rect x="278" y="24.1" width="11" height="75.9" rx="3.5" fill="url(#barGain)"/>
+          <rect x="292.5" y="73.4" width="11" height="26.6" rx="3.5" fill="#3f97d1"/>
+          <text x="290.75" y="116" text-anchor="middle" fill="#7c8288" font-family="Barlow, sans-serif" font-size="9" font-weight="600">Nov</text>
+        </g>
+        <!-- Dez: 7.58 / 2.31 -->
+        <g>
+          <rect x="324" y="16.6" width="11" height="83.4" rx="3.5" fill="url(#barGain)"/>
+          <rect x="338.5" y="74.6" width="11" height="25.4" rx="3.5" fill="#3f97d1"/>
+          <text x="336.75" y="116" text-anchor="middle" fill="#14181c" font-family="Barlow, sans-serif" font-size="9" font-weight="700">Dez</text>
+        </g>
+
+        <!-- earnings line -->
+        <polyline points="60.75,31.8 106.75,25.2 152.75,21.9 198.75,27.4 244.75,18.6 290.75,24.1 336.75,16.6" stroke="#9a6b00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fffdf8" stroke="#9a6b00" stroke-width="2">
+          <circle cx="60.75" cy="31.8" r="3"/>
+          <circle cx="106.75" cy="25.2" r="3"/>
+          <circle cx="152.75" cy="21.9" r="3"/>
+          <circle cx="198.75" cy="27.4" r="3"/>
+          <circle cx="244.75" cy="18.6" r="3"/>
+          <circle cx="290.75" cy="24.1" r="3"/>
+          <circle cx="336.75" cy="16.6" r="3.4"/>
+        </g>
+
+        <defs>
+          <linearGradient id="barGain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd24a"/>
+            <stop offset="1" stop-color="#f2b70f"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </section>
+
+    <!-- METRICS -->
+    <div class="section-head compact">
+      <h2>Viagens e ganhos</h2>
+      <span class="section-note">4 indicadores</span>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Abastecimento e despesas</span>
+          <span class="metric-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+          </span>
+        </div>
+        <div class="metric-value">R$ 2.310,00</div>
+        <div class="metric-detail">Gasolina R$ 2.090 • extras R$ 220</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Quilometragem e ganho por KM</span>
+          <span class="metric-icon blue">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </span>
+        </div>
+        <div class="metric-value">3.960 km</div>
+        <div class="metric-detail">Ganho por KM <b>R$ 1.320,00</b></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Viagens e ganhos fixos</span>
+          <span class="metric-icon route">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          </span>
+        </div>
+        <div class="metric-value">22 viagens</div>
+        <div class="metric-detail">Ganho fixo <b>R$ 6.050,00</b></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Paradas e ganho por parada</span>
+          <span class="metric-icon stop">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          </span>
+        </div>
+        <div class="metric-value">300 paradas</div>
+        <div class="metric-detail">R$ 0,30 cada • <b>R$ 90,00</b></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      </span>
+      <span>Início</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      </span>
+      <span>Viagens</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg>
+      </span>
+      <span>Recibos</span>
+    </div>
+  </nav>
+  <div class="gesture-bar"></div>
+</div>
+</body>
+</html>
