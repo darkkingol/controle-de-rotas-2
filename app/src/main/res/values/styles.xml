@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.ControleDeRotas" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/asphalt_950</item>
+    </style>
+</resources>
