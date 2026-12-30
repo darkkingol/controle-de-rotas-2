@@ -68,6 +68,8 @@ fun AppShell(
     onDeleteTrip: (LocalTrip) -> Unit,
     onSaveDraft: (TripDraft) -> Unit,
     onClearDraft: () -> Unit,
+    versionName: String,
+    onCheckUpdate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var sectionName by rememberSaveable { mutableStateOf(AppSection.INICIO.name) }
@@ -215,6 +217,12 @@ fun AppShell(
                     onDeleteTrip = onDeleteTrip,
                     onSaveDraft = onSaveDraft,
                     onClearDraft = onClearDraft,
+                    modifier = Modifier.fillMaxSize()
+                )
+                AppSection.AJUSTES -> SettingsScreen(
+                    versionName = versionName,
+                    onOpenDrawer = ::openDrawer,
+                    onCheckUpdate = onCheckUpdate,
                     modifier = Modifier.fillMaxSize()
                 )
                 else -> SectionPlaceholder(

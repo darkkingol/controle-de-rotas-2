@@ -24,6 +24,8 @@ import com.controlederotas2.app.ui.login.SessionLoadingScreen
 import com.controlederotas2.app.ui.shell.AppShell
 import com.controlederotas2.app.ui.theme.ControleDeRotasTheme
 import com.controlederotas2.app.ui.trips.TripsViewModel
+import com.controlederotas2.app.ui.update.UpdateDialog
+import com.controlederotas2.app.ui.update.UpdateViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +49,12 @@ private fun ControleDeRotasRoot() {
 
     val authentication by viewModel.authenticationState.collectAsStateWithLifecycle()
     val activity = LocalActivity.current as? ComponentActivity
+
+    val updateViewModel: UpdateViewModel = viewModel(factory = UpdateViewModel.factory())
+    val updateState by updateViewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        updateViewModel.checkOnOpen()
+    }
 
     LaunchedEffect(authentication) {
         if (authentication == true) {
@@ -90,7 +98,16 @@ private fun ControleDeRotasRoot() {
                     onUpdateTrip = tripsViewModel::updateTrip,
                     onDeleteTrip = tripsViewModel::deleteTrip,
                     onSaveDraft = tripsViewModel::saveDraft,
-                    onClearDraft = tripsViewModel::clearDraft
+                    onClearDraft = tripsViewModel::clearDraft,
+                    versionName = BuildConfig.VERSION_NAME,
+                    onCheckUpdate = updateViewModel::checkNow
+                )
+                UpdateDialog(
+                    state = updateState,
+                    onUpdate = updateViewModel::download,
+                    onInstall = updateViewModel::install,
+                    onRetry = updateViewModel::retry,
+                    onDismiss = updateViewModel::dismiss
                 )
             }
         }
