@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
 import com.controlederotas2.app.data.TripDraft
 import com.controlederotas2.app.data.TripRepository
@@ -38,6 +39,18 @@ class TripsViewModel(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = DraftUiState()
         )
+
+    val billing: StateFlow<List<BillingRecord>> = repository.billing.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = emptyList()
+    )
+
+    fun syncFromSupabase(userId: String) {
+        viewModelScope.launch {
+            runCatching { repository.pullFromSupabase(userId) }
+        }
+    }
 
     fun addTrip(trip: LocalTrip) {
         viewModelScope.launch { repository.addTrip(trip) }

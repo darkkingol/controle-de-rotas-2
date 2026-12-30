@@ -11,6 +11,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "trips")
@@ -44,6 +46,18 @@ data class DraftEntity(
     val printThree: String?
 )
 
+@Entity(tableName = "billing_records")
+data class BillingEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val date: String,
+    val kilometers: Double,
+    val stops: Int,
+    val total: Double,
+    val domFeriado: Double?,
+    val incentive: Double?,
+    val routeNumber: String?
+)
+
 @Dao
 interface TripDao {
     @Query("SELECT * FROM trips ORDER BY date DESC, id DESC")
@@ -52,11 +66,17 @@ interface TripDao {
     @Insert
     suspend fun insertTrip(trip: TripEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTrip(trip: TripEntity): Long
+
     @Update
     suspend fun updateTrip(trip: TripEntity): Int
 
     @Query("DELETE FROM trips WHERE id = :id")
     suspend fun deleteTrip(id: Long): Int
+
+    @Query("SELECT * FROM trips WHERE remoteId = :remoteId LIMIT 1")
+    suspend fun findTripByRemoteId(remoteId: Long): TripEntity?
 
     @Query("SELECT * FROM drafts WHERE id = 1")
     fun observeDraft(): Flow<DraftEntity?>
@@ -66,9 +86,22 @@ interface TripDao {
 
     @Query("DELETE FROM drafts WHERE id = 1")
     suspend fun clearDraft()
+
+    @Query("SELECT * FROM billing_records ORDER BY date DESC, id DESC")
+    fun observeBilling(): Flow<List<BillingEntity>>
+
+    @Query("DELETE FROM billing_records")
+    suspend fun clearBilling()
+
+    @Insert
+    suspend fun insertBilling(records: List<BillingEntity>)
 }
 
-@Database(entities = [TripEntity::class, DraftEntity::class], version = 1, exportSchema = false)
+@Database(
+    entities = [TripEntity::class, DraftEntity::class, BillingEntity::class],
+    version = 2,
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun tripDao(): TripDao
 
@@ -76,13 +109,35 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var instance: AppDatabase? = null
 
+        private val migration1To2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `billing_records` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `date` TEXT NOT NULL,
+                        `kilometers` REAL NOT NULL,
+                        `stops` INTEGER NOT NULL,
+                        `total` REAL NOT NULL,
+                        `domFeriado` REAL,
+                        `incentive` REAL,
+                        `routeNumber` TEXT
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "controle-de-rotas.db"
-                ).build().also { instance = it }
+                )
+                    .addMigrations(migration1To2)
+                    .build()
+                    .also { instance = it }
             }
     }
 }

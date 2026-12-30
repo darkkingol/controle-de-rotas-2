@@ -16,8 +16,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.controlederotas2.app.auth.LoginViewModel
 import com.controlederotas2.app.auth.SupabaseAuthRepository
-import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.TripRepository
+import io.github.jan.supabase.auth.auth
 import com.controlederotas2.app.data.local.AppDatabase
 import com.controlederotas2.app.ui.login.LoginScreen
 import com.controlederotas2.app.ui.login.SessionLoadingScreen
@@ -73,7 +73,13 @@ private fun ControleDeRotasRoot() {
             )
             val trips by tripsViewModel.trips.collectAsStateWithLifecycle()
             val draftState by tripsViewModel.draftState.collectAsStateWithLifecycle()
-            val billing = remember { emptyList<BillingRecord>() }
+            val billing by tripsViewModel.billing.collectAsStateWithLifecycle()
+            val userId = remember { runCatching { SupabaseConfig.client.auth.currentUserOrNull()?.id }.getOrNull() }
+            LaunchedEffect(userId) {
+                if (!userId.isNullOrBlank()) {
+                    tripsViewModel.syncFromSupabase(userId)
+                }
+            }
             ControleDeRotasTheme(darkTheme = true) {
                 AppShell(
                     onSignOut = viewModel::signOut,
