@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>Mockup — Histórico | Controle de Rotas</title>
+<style>
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/barlow-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: block; src: url('fonts/barlow-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-800.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/barlow-condensed-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/barlow-condensed-800.woff2') format('woff2'); }
+
+  :root {
+    --asphalt-950: #0c0f12;
+    --asphalt-900: #13171c;
+    --asphalt-800: #1b2128;
+    --asphalt-700: #283039;
+    --paper: #f4f1e9;
+    --card: #fffdf8;
+    --ink: #14181c;
+    --muted: #5f6770;
+    --line: #d8d2c5;
+    --yellow: #ffc72c;
+    --yellow-deep: #e6ac08;
+    --lane: #f7f5ef;
+    --green: #1f8f55;
+    --red: #c9302c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 412px;
+    height: 910px;
+    overflow: hidden;
+    background: var(--asphalt-950);
+  }
+
+  body {
+    font-family: 'Barlow', 'Segoe UI', sans-serif;
+    color: var(--lane);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font: inherit; color: inherit; background: none; border: 0; }
+
+  .screen {
+    position: relative;
+    width: 412px;
+    height: 910px;
+    overflow: hidden;
+    background:
+      radial-gradient(95% 28% at 96% 0%, rgba(255, 199, 44, 0.14) 0%, rgba(255, 199, 44, 0) 70%),
+      linear-gradient(180deg, #101419 0%, var(--asphalt-950) 40%);
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    height: 28px;
+    padding: 9px 24px 0 26px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .status-time { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; }
+  .status-icons { display: flex; align-items: center; gap: 5px; }
+
+  /* APP BAR */
+  .appbar {
+    height: 54px;
+    padding: 0 18px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .menu-btn {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+    color: var(--lane);
+  }
+  .appbar-title { flex: 1; min-width: 0; }
+  .kicker {
+    display: block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .appbar h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    line-height: 26px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  /* MAIN */
+  main {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* YEAR ROW */
+  .year-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  .year-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 5px;
+    border-radius: 11px;
+    background: var(--asphalt-800);
+    border: 1px solid var(--asphalt-700);
+  }
+  .year-arrow {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #8f99a3;
+  }
+  .year-value {
+    min-width: 50px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.6px;
+    color: var(--lane);
+  }
+  .export-year {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 11px;
+    background: rgba(255, 199, 44, 0.12);
+    border: 1px solid rgba(255, 199, 44, 0.28);
+    color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.8px;
+  }
+
+  /* YEAR SUMMARY */
+  .summary-card {
+    position: relative;
+    margin-bottom: 11px;
+    padding: 11px 13px 11px 15px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #1e252d 0%, var(--asphalt-800) 100%);
+    border: 1px solid var(--asphalt-700);
+    overflow: hidden;
+  }
+  .summary-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    bottom: 13px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--yellow);
+  }
+  .summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .summary-label {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #ffc72c;
+  }
+  .summary-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #8f99a3;
+  }
+  .summary-net {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 34px;
+    color: var(--lane);
+    letter-spacing: 0.3px;
+  }
+  .summary-net small {
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #8f99a3;
+    margin-left: 3px;
+  }
+  .summary-grid {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .summary-stat {
+    flex: 1;
+    padding-top: 7px;
+    border-top: 1px solid #2b343e;
+  }
+  .summary-stat span {
+    display: block;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #8f99a3;
+    margin-bottom: 1px;
+  }
+  .summary-stat b {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--lane);
+  }
+  .summary-stat.expense b { color: #f0a8a1; }
+
+  /* SECTION */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 0 2px;
+  }
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--lane);
+  }
+  .section-head span {
+    font-size: 9px;
+    font-weight: 600;
+    color: #8f99a3;
+  }
+
+  /* MONTH CARDS */
+  .month-card {
+    position: relative;
+    margin-bottom: 7px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .month-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--yellow);
+  }
+  .month-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .month-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 19px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .month-sub {
+    margin-top: 1px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .month-right { text-align: right; flex: none; }
+  .month-right small {
+    display: block;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+  .month-right b {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 21px;
+    color: var(--ink);
+  }
+  .month-chips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+  .mchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 21px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: #f2eee4;
+    border: 1px solid #e0d9ca;
+    color: #4d565f;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .mchip svg { color: #8a5f00; }
+  .mchip.green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .mchip.green svg { color: #fff; }
+  .mchip.red {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .mchip.red svg { color: #fff; }
+  .mchip.neutral {
+    background: #e7eaee;
+    border-color: #d5dae0;
+    color: #4d565f;
+  }
+
+  /* EXPANDED DETAIL */
+  .month-detail {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed #d8d2c5;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+  }
+  .detail-item span {
+    display: block;
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #8a8275;
+    text-transform: uppercase;
+  }
+  .detail-item b {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .detail-item b.neg { color: #a32621; }
+  .detail-item b.pos { color: #17693d; }
+  .month-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .btn-month {
+    flex: 1;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid #d8d2c5;
+    background: #f7f4ec;
+    color: #3d454d;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-month.primary {
+    border-color: #e6ac08;
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    box-shadow: 0 5px 12px rgba(230, 172, 8, 0.22);
+  }
+
+  .collapse-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .collapse-line .bruto {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .chev {
+    color: #8a8275;
+    display: flex;
+    align-items: center;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 74px;
+    padding: 7px 38px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: #0f1317;
+    border-top: 1px solid #1f262e;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .nav-item {
+    width: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #8f99a3;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .nav-icon {
+    width: 44px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .nav-item.active { color: var(--yellow); font-weight: 700; }
+  .nav-item.active .nav-icon {
+    background: linear-gradient(180deg, #ffd24a 0%, var(--yellow) 100%);
+    color: var(--ink);
+    box-shadow: 0 4px 12px rgba(230, 172, 8, 0.25);
+  }
+  .gesture-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 118px;
+    height: 4px;
+    margin-left: -59px;
+    border-radius: 99px;
+    background: #e9ecef;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 17 12" fill="none"><rect x="0" y="8" width="3" height="4" rx="0.8" fill="#f7f5ef"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="0.8" fill="#f7f5ef"/><rect x="9" y="3" width="3" height="9" rx="0.8" fill="#f7f5ef"/><rect x="13.5" y="0" width="3" height="12" rx="0.8" fill="#f7f5ef" opacity="0.45"/></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" fill="none"><path d="M1 4.2C3 2.4 5.4 1.5 8 1.5C10.6 1.5 13 2.4 15 4.2" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 6.7C4.7 5.5 6.2 4.9 8 4.9C9.8 4.9 11.3 5.5 12.6 6.7" stroke="#f7f5ef" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="10" r="1.5" fill="#f7f5ef"/></svg>
+      <svg width="23" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f7f5ef" stroke-width="1.4"/><rect x="2.7" y="2.7" width="15.2" height="6.6" rx="1.6" fill="#f7f5ef"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#f7f5ef"/></svg>
+    </span>
+  </div>
+
+  <!-- APP BAR -->
+  <header class="appbar">
+    <button class="menu-btn" aria-label="Abrir menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="appbar-title">
+      <span class="kicker">CONTROLE DE ROTAS</span>
+      <h1>Histórico</h1>
+    </div>
+    <div class="brand-mark">
+      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect width="44" height="44" rx="13" fill="#1e252d"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#ffc72c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M10.5 35.5 C10.5 25.5 34 27.5 34 17.5 C34 11 23 9.8 12.5 13.6" stroke="#1e252d" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <circle cx="12.5" cy="13.6" r="3" fill="#f7f5ef"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- YEAR -->
+    <div class="year-row">
+      <div class="year-picker">
+        <span class="year-arrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </span>
+        <span class="year-value">2026</span>
+        <span class="year-arrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </div>
+      <span class="export-year">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        EXPORTAR ANO
+      </span>
+    </div>
+
+    <!-- YEAR SUMMARY -->
+    <section class="summary-card">
+      <div class="summary-head">
+        <span class="summary-label">RESUMO DO ANO</span>
+        <span class="summary-tag">2026 • 4 MESES COM DADOS</span>
+      </div>
+      <div class="summary-net">R$ 16.087,60 <small>LÍQUIDO</small></div>
+      <div class="summary-grid">
+        <div class="summary-stat">
+          <span>BRUTO</span>
+          <b>R$ 23.922,60</b>
+        </div>
+        <div class="summary-stat expense">
+          <span>DESPESAS</span>
+          <b>R$ 7.835,00</b>
+        </div>
+        <div class="summary-stat">
+          <span>VIAGENS</span>
+          <b>71</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHS -->
+    <div class="section-head">
+      <h2>Meses</h2>
+      <span>Toque para abrir os detalhes</span>
+    </div>
+
+    <!-- DEZEMBRO EXPANDED -->
+    <section class="month-card">
+      <div class="month-top">
+        <div>
+          <div class="month-name">Dezembro</div>
+          <div class="month-sub">2026 • 19 viagens • 1.680 km</div>
+        </div>
+        <div class="month-right">
+          <small>LÍQUIDO</small>
+          <b>R$ 4.519,70</b>
+        </div>
+      </div>
+      <div class="month-chips">
+        <span class="mchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          1.244 paradas
+        </span>
+        <span class="mchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8"/></svg>
+          RodaCoop R$ 6.035,20
+        </span>
+        <span class="mchip red">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          R$ 70,50
+        </span>
+      </div>
+      <div class="month-detail">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>Bruto</span>
+            <b>R$ 6.105,70</b>
+          </div>
+          <div class="detail-item">
+            <span>Despesas</span>
+            <b>R$ 1.586,00</b>
+          </div>
+          <div class="detail-item">
+            <span>Gasolina</span>
+            <b>R$ 1.270,00</b>
+          </div>
+          <div class="detail-item">
+            <span>Outros custos</span>
+            <b>R$ 316,00</b>
+          </div>
+          <div class="detail-item">
+            <span>RodaCoop</span>
+            <b>R$ 6.035,20</b>
+          </div>
+          <div class="detail-item">
+            <span>Diferença</span>
+            <b class="neg">−R$ 70,50</b>
+          </div>
+        </div>
+        <div class="month-actions">
+          <button class="btn-month">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8"/></svg>
+            EXPORTAR MÊS
+          </button>
+          <button class="btn-month primary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+            VER VIAGENS
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVEMBRO -->
+    <section class="month-card">
+      <div class="month-top">
+        <div>
+          <div class="month-name">Novembro</div>
+          <div class="month-sub">2026 • 24 viagens • 2.287 km</div>
+        </div>
+        <div class="month-right">
+          <small>LÍQUIDO</small>
+          <b>R$ 5.667,75</b>
+        </div>
+      </div>
+      <div class="collapse-line">
+        <span class="bruto">Bruto R$ 8.055,75 • Despesas R$ 2.388,00</span>
+        <span class="chev">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="month-chips">
+        <span class="mchip red">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          R$ 300,85
+        </span>
+        <span class="mchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8"/></svg>
+          RodaCoop R$ 7.754,90
+        </span>
+      </div>
+    </section>
+
+    <!-- OUTUBRO -->
+    <section class="month-card">
+      <div class="month-top">
+        <div>
+          <div class="month-name">Outubro</div>
+          <div class="month-sub">2026 • 24 viagens • 3.872 km</div>
+        </div>
+        <div class="month-right">
+          <small>LÍQUIDO</small>
+          <b>R$ 5.038,00</b>
+        </div>
+      </div>
+      <div class="collapse-line">
+        <span class="bruto">Bruto R$ 8.312,00 • Despesas R$ 3.274,00</span>
+        <span class="chev">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="month-chips">
+        <span class="mchip green">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          R$ 291,66
+        </span>
+        <span class="mchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8"/></svg>
+          RodaCoop R$ 8.603,66
+        </span>
+      </div>
+    </section>
+
+    <!-- SETEMBRO -->
+    <section class="month-card">
+      <div class="month-top">
+        <div>
+          <div class="month-name">Setembro</div>
+          <div class="month-sub">2026 • 4 viagens • 725 km</div>
+        </div>
+        <div class="month-right">
+          <small>LÍQUIDO</small>
+          <b>R$ 862,15</b>
+        </div>
+      </div>
+      <div class="collapse-line">
+        <span class="bruto">Bruto R$ 1.449,15 • Despesas R$ 587,00</span>
+        <span class="chev">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+      <div class="month-chips">
+        <span class="mchip green">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          R$ 3.355,00
+        </span>
+        <span class="mchip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8"/></svg>
+          RodaCoop R$ 4.804,15
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      </span>
+      <span>Início</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      </span>
+      <span>Viagens</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg>
+      </span>
+      <span>Recibos</span>
+    </div>
+  </nav>
+  <div class="gesture-bar"></div>
+</div>
+</body>
+</html>

@@ -70,6 +70,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -158,12 +160,27 @@ fun TripsScreen(
     onDeleteTrip: (LocalTrip) -> Unit,
     onSaveDraft: (TripDraft) -> Unit,
     onClearDraft: () -> Unit,
+    filterMonth: java.time.YearMonth? = null,
+    onClearMonthFilter: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+    var listOffset by remember { mutableStateOf(0) }
+    var scrolledForFilter by rememberSaveable { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(filterMonth, listOffset) {
+        val key = filterMonth?.toString()
+        if (key != null && listOffset > 0 && scrolledForFilter != key) {
+            scrolledForFilter = key
+            scrollState.animateScrollTo((listOffset - 60).coerceAtLeast(0))
+        }
+        if (key == null) {
+            scrolledForFilter = null
+        }
+    }
 
     var selectedEpochDay by rememberSaveable { mutableLongStateOf(LocalDate.now().toEpochDay()) }
     val selectedDate = remember(selectedEpochDay) { LocalDate.ofEpochDay(selectedEpochDay) }
@@ -716,19 +733,34 @@ fun TripsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .onGloballyPositioned { listOffset = it.positionInParent().y.toInt() }
                         .height(22.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "VIAGENS CADASTRADAS",
+                        text = if (filterMonth != null) {
+                            "VIAGENS DE ${com.controlederotas2.app.domain.monthDisplayName(filterMonth.monthValue).uppercase()}"
+                        } else {
+                            "VIAGENS CADASTRADAS"
+                        },
                         fontFamily = BarlowCondensed,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         letterSpacing = 0.9.sp,
                         color = Lane
                     )
-                    if (trips.size > 3) {
+                    if (filterMonth != null) {
+                        Text(
+                            text = "LIMPAR FILTRO ›",
+                            fontFamily = Barlow,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 9.5.sp,
+                            letterSpacing = 0.4.sp,
+                            color = RoadYellow,
+                            modifier = Modifier.clickable { onClearMonthFilter() }
+                        )
+                    } else if (trips.size > 3) {
                         Text(
                             text = if (showAllTrips) "VER MENOS ›" else "VER TODAS (${trips.size}) ›",
                             fontFamily = Barlow,
@@ -752,7 +784,12 @@ fun TripsScreen(
 
                 Spacer(modifier = Modifier.height(2.dp))
 
-                val visibleTrips = if (showAllTrips) trips else trips.take(3)
+                val scopedTrips = if (filterMonth == null) {
+                    trips
+                } else {
+                    trips.filter { java.time.YearMonth.from(it.date) == filterMonth }
+                }
+                val visibleTrips = if (filterMonth != null || showAllTrips) scopedTrips else scopedTrips.take(3)
                 if (visibleTrips.isEmpty()) {
                     EmptyTripsCard()
                 } else {

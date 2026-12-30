@@ -50,6 +50,7 @@ import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
 import com.controlederotas2.app.data.TripDraft
+import com.controlederotas2.app.ui.history.HistoryScreen
 import com.controlederotas2.app.ui.home.HomeScreen
 import com.controlederotas2.app.ui.theme.Barlow
 import com.controlederotas2.app.ui.trips.DraftUiState
@@ -73,6 +74,7 @@ fun AppShell(
     modifier: Modifier = Modifier
 ) {
     var sectionName by rememberSaveable { mutableStateOf(AppSection.INICIO.name) }
+    var tripsFilterMonth by rememberSaveable { mutableStateOf<String?>(null) }
     val section = AppSection.entries.firstOrNull { it.name == sectionName } ?: AppSection.INICIO
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -217,6 +219,18 @@ fun AppShell(
                     onDeleteTrip = onDeleteTrip,
                     onSaveDraft = onSaveDraft,
                     onClearDraft = onClearDraft,
+                    filterMonth = tripsFilterMonth?.let { runCatching { java.time.YearMonth.parse(it) }.getOrNull() },
+                    onClearMonthFilter = { tripsFilterMonth = null },
+                    modifier = Modifier.fillMaxSize()
+                )
+                AppSection.HISTORICO -> HistoryScreen(
+                    onOpenDrawer = ::openDrawer,
+                    trips = trips,
+                    billing = billing,
+                    onOpenMonth = { year, month ->
+                        tripsFilterMonth = "%04d-%02d".format(year, month)
+                        sectionName = AppSection.VIAGENS.name
+                    },
                     modifier = Modifier.fillMaxSize()
                 )
                 AppSection.AJUSTES -> SettingsScreen(
