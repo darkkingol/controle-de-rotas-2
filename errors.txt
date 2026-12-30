@@ -1,0 +1,5 @@
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/history/HistoryScreen.kt:104:50 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/history/HistoryScreen.kt:105:17 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/history/HistoryScreen.kt:228:18 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:204:2 Syntax error: Expecting '}'.
+   > Compilation error. See log for more details

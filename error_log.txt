@@ -1,0 +1,147 @@
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kaptGenerateStubsDebugKotlin UP-TO-DATE
+> Task :app:kaptDebugKotlin UP-TO-DATE
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/history/HistoryScreen.kt:616:72 Function invocation 'context(...)' expected.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/history/HistoryScreen.kt:619:71 Function invocation 'context(...)' expected.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:9:42 Unresolved reference 'HistoryGreen'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:10:42 Unresolved reference 'HistoryRed'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:11:42 Unresolved reference 'HistoryMuted'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:12:42 Unresolved reference 'HistoryLabel'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:14:32 Unresolved reference 'async'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:15:32 Unresolved reference 'cancelFlow'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:53:49 Unresolved reference 'Context'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:61:16 Null cannot be a value of a non-null type 'Pair<Double?, String?>'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:74:18 Unresolved reference 'Context'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopBillingService.kt:94:35 Unresolved reference 'Context'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:5:40 Unresolved reference 'alpha'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:6:36 Unresolved reference 'Button'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:9:41 Unresolved reference 'BaseTextFieldValue'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:10:41 Unresolved reference 'TextField'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:13:33 Conflicting import: imported name 'Composable' is ambiguous.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:22:25 Unresolved reference 'input'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:23:25 Unresolved reference 'input'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:24:25 Unresolved reference 'input'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:25:25 Unresolved reference 'layout'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:26:25 Unresolved reference 'layout'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:27:25 Unresolved reference 'layout'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:28:33 Conflicting import: imported name 'Composable' is ambiguous.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:31:39 Unresolved reference 'Key'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:32:39 Unresolved reference 'KeyboardActions'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:33:39 Unresolved reference 'KeyboardShortcut'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:35:39 Unresolved reference 'editorInfo'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:36:39 Unresolved reference 'imeAction'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:37:39 Unresolved reference 'imeOptions'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:38:39 Unresolved reference 'key'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:39:39 Unresolved reference 'keyEvent'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:40:39 Unresolved reference 'textInputModifiers'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:43:27 Unresolved reference 'confirme'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:57:42 Unresolved reference 'StatusBarColor'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:59:38 Unresolved reference 'clearTextField'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:60:38 Unresolved reference 'showErrorToast'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:68:19 Unresolved reference 'LocalContext'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:77:5 Unresolved reference 'Column'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:79:14 Unresolved reference 'fillMaxSize'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:83:9 Unresolved reference 'Spacer'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:83:36 Unresolved reference 'height'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:86:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:89:26 Unresolved reference 'FontWeight'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:92:25 Unresolved reference 'TextAlign'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:96:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:99:26 Unresolved reference 'FontWeight'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:101:25 Unresolved reference 'TextAlign'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:105:9 Unresolved reference 'Spacer'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:105:36 Unresolved reference 'height'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:108:9 Unresolved reference 'Column'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:109:33 Unresolved reference 'fillMaxWidth'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:110:63 Unresolved reference 'Arrangement'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:115:43 Unresolved reference 'it'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:116:27 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:117:33 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:120:37 Unresolved reference 'fillMaxWidth'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:121:35 Unresolved reference 'KeyboardActions'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:127:43 Unresolved reference 'it'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:128:27 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:129:33 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:131:37 Unresolved reference 'fillMaxWidth'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:133:35 Unresolved reference 'KeyboardActions'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:134:35 Unresolved reference 'KeyboardOptions'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:140:41 Unresolved reference 'align'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:140:57 Unresolved reference 'CenterRight'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:144:17 Unresolved reference 'Button'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:145:31 Unresolved reference 'async'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:151:29 Unresolved reference 'awaitDelay'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:156:29 Unresolved reference 'showErrorToast'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:161:21 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:164:38 Unresolved reference 'FontWeight'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:166:37 Unresolved reference 'TextAlign'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:174:21 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:175:13 Unresolved reference 'showErrorToast'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:178:9 Unresolved reference 'Spacer'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:178:36 Unresolved reference 'height'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:181:9 Unresolved reference 'Row'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:182:33 Unresolved reference 'fillMaxWidth'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:183:65 Unresolved reference 'Arrangement'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:185:13 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:191:13 Unresolved reference 'Button'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:193:37 Unresolved reference 'wrapContentSize'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:195:48 @Composable invocations can only happen from the context of a @Composable function
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/ui/roda_coop/RodaCoopLoginScreen.kt:204:2 Syntax error: Expecting '}'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:10:24 Unresolved reference 'getSharedFile'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:14:17 Unresolved reference 'getSharedFile'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:14:73 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:14:79 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:14:81 Unresolved reference 'commit'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:18:17 Unresolved reference 'getSharedFile'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:18:62 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:18:62 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun <T> T.apply(block: T.() -> Unit): T
+    [R|Contract description]
+     <
+        CallsInPlace(block, EXACTLY_ONCE)
+    >
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:18:68 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:18:70 Unresolved reference 'commit'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:22:17 Unresolved reference 'getSharedFile'.
+e: file:///C:/Users/Diego/controle-de-rotas-2/app/src/main/java/com/controlederotas2/app/util/SharedPrefs.kt:22:66 Unresolved reference 'commit'.
+
+[Incubating] Problems report is available at: file:///C:/Users/Diego/controle-de-rotas-2/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.1.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1s
+17 actionable tasks: 1 executed, 16 up-to-date
