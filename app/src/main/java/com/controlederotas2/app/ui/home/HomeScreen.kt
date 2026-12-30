@@ -646,15 +646,14 @@ private fun BillingCards(data: HomeDashboard) {
                     }
                     Spacer(modifier = Modifier.height(5.dp))
                     val comparison = data.billingDifference
-                    val shortage = data.shortage ?: 0.0
                     when (comparison?.state) {
                         ComparisonState.ComparisonStatus.LESS -> DiffBadge(
-                            text = "FALTA RECEBER ${formatCurrency(shortage)}",
+                            text = chipText(comparison, ChipUnit.CURRENCY).orEmpty(),
                             backgroundColor = HomeRed,
                             textColor = Color.White
                         )
                         ComparisonState.ComparisonStatus.MORE -> DiffBadge(
-                            text = "RECEBIDO A MAIS ${formatCurrency(abs(shortage))}",
+                            text = chipText(comparison, ChipUnit.CURRENCY).orEmpty(),
                             backgroundColor = HomeGreen,
                             textColor = Color.White
                         )
