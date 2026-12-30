@@ -11,3 +11,5 @@ screenshots/
 *.jks
 *.keystore
 keystore.properties
+
+dist/
