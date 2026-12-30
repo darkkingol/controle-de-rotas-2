@@ -17,6 +17,19 @@ data class LocalTrip(
     val remoteId: Long? = null
 )
 
+data class TripDraft(
+    val date: String,
+    val city: String,
+    val kilometers: String,
+    val stops: String,
+    val gasoline: String,
+    val otherCost: String,
+    val holidayBonus: String,
+    val printOne: String?,
+    val printTwo: String?,
+    val printThree: String?
+)
+
 data class BillingRecord(
     val date: LocalDate,
     val kilometers: Double,

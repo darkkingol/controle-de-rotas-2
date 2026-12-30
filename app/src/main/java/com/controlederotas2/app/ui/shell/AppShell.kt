@@ -49,8 +49,11 @@ import androidx.compose.ui.res.painterResource
 import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
+import com.controlederotas2.app.data.TripDraft
 import com.controlederotas2.app.ui.home.HomeScreen
 import com.controlederotas2.app.ui.theme.Barlow
+import com.controlederotas2.app.ui.trips.DraftUiState
+import com.controlederotas2.app.ui.trips.TripsScreen
 import com.controlederotas2.app.ui.theme.BarlowCondensed
 import kotlinx.coroutines.launch
 
@@ -59,6 +62,12 @@ fun AppShell(
     onSignOut: () -> Unit,
     trips: List<LocalTrip>,
     billing: List<BillingRecord>,
+    draftState: DraftUiState,
+    onAddTrip: (LocalTrip) -> Unit,
+    onUpdateTrip: (LocalTrip) -> Unit,
+    onDeleteTrip: (LocalTrip) -> Unit,
+    onSaveDraft: (TripDraft) -> Unit,
+    onClearDraft: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var sectionName by rememberSaveable { mutableStateOf(AppSection.INICIO.name) }
@@ -195,6 +204,17 @@ fun AppShell(
                     onOpenDrawer = ::openDrawer,
                     trips = trips,
                     billing = billing,
+                    modifier = Modifier.fillMaxSize()
+                )
+                AppSection.VIAGENS -> TripsScreen(
+                    onOpenDrawer = ::openDrawer,
+                    trips = trips,
+                    draftState = draftState,
+                    onAddTrip = onAddTrip,
+                    onUpdateTrip = onUpdateTrip,
+                    onDeleteTrip = onDeleteTrip,
+                    onSaveDraft = onSaveDraft,
+                    onClearDraft = onClearDraft,
                     modifier = Modifier.fillMaxSize()
                 )
                 else -> SectionPlaceholder(

@@ -28,7 +28,7 @@ fun HomePeriod.range(month: YearMonth): ClosedRange<LocalDate> = when (this) {
     HomePeriod.SECOND_FORTNIGHT -> month.atDay(16)..month.atEndOfMonth()
 }
 
-fun LocalTrip.isWorkDay(): Boolean = city.trim() != "Não trabalhei"
+fun LocalTrip.isWorkDay(): Boolean = city.trim() != NOT_WORKED_CITY
 
 fun LocalTrip.holidayBonusAmount(): Double =
     holidayBonus ?: if (date in holidayDates(date.year)) DEFAULT_HOLIDAY_BONUS else 0.0

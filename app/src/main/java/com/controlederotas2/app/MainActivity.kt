@@ -17,11 +17,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.controlederotas2.app.auth.LoginViewModel
 import com.controlederotas2.app.auth.SupabaseAuthRepository
 import com.controlederotas2.app.data.BillingRecord
-import com.controlederotas2.app.data.LocalTrip
+import com.controlederotas2.app.data.TripRepository
+import com.controlederotas2.app.data.local.AppDatabase
 import com.controlederotas2.app.ui.login.LoginScreen
 import com.controlederotas2.app.ui.login.SessionLoadingScreen
 import com.controlederotas2.app.ui.shell.AppShell
 import com.controlederotas2.app.ui.theme.ControleDeRotasTheme
+import com.controlederotas2.app.ui.trips.TripsViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,13 +65,26 @@ private fun ControleDeRotasRoot() {
     when (authentication) {
         null -> SessionLoadingScreen()
         true -> {
-            val trips = remember { emptyList<LocalTrip>() }
+            val tripRepository = remember(context) {
+                TripRepository(AppDatabase.getInstance(context).tripDao())
+            }
+            val tripsViewModel: TripsViewModel = viewModel(
+                factory = TripsViewModel.factory(tripRepository)
+            )
+            val trips by tripsViewModel.trips.collectAsStateWithLifecycle()
+            val draftState by tripsViewModel.draftState.collectAsStateWithLifecycle()
             val billing = remember { emptyList<BillingRecord>() }
             ControleDeRotasTheme(darkTheme = true) {
                 AppShell(
                     onSignOut = viewModel::signOut,
                     trips = trips,
-                    billing = billing
+                    billing = billing,
+                    draftState = draftState,
+                    onAddTrip = tripsViewModel::addTrip,
+                    onUpdateTrip = tripsViewModel::updateTrip,
+                    onDeleteTrip = tripsViewModel::deleteTrip,
+                    onSaveDraft = tripsViewModel::saveDraft,
+                    onClearDraft = tripsViewModel::clearDraft
                 )
             }
         }
