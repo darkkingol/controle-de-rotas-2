@@ -5,6 +5,9 @@ build/
 *.iml
 local.properties
 local.properties.txt
+.env
+.env.*
+secrets.env
 .sdk-tools-temp/
 .kotlin/
 screenshots/
@@ -13,3 +16,9 @@ screenshots/
 keystore.properties
 
 dist/
+*.apk
+*.ps1
+release_body.json
+HistoryScreen_*.kt
+release_*.json
+compile_audit.txt

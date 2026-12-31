@@ -14,24 +14,30 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.controlederotas2.app.R
+import androidx.compose.ui.unit.sp
 import com.controlederotas2.app.ui.roda_coop.RodaCoopLoginScreen
 import com.controlederotas2.app.ui.theme.Barlow
 import com.controlederotas2.app.ui.theme.BarlowCondensed
 import com.controlederotas2.app.ui.theme.RoadYellow
+import com.controlederotas2.app.util.RodaCoopCredentialStore
 
 @Composable
 fun SettingsScreen(
@@ -41,7 +47,19 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var rodaoopLogin by remember { mutableStateOf(false) }
+    var showRodaCoopLogin by remember { mutableStateOf(false) }
+    // Recalcula ao voltar da tela de credenciais (sem afirmar login/conexao real).
+    val hasRodaCoopCredentials = remember(showRodaCoopLogin) {
+        RodaCoopCredentialStore.hasCredentials(context)
+    }
+
+    if (showRodaCoopLogin) {
+        RodaCoopLoginScreen(
+            onClose = { showRodaCoopLogin = false },
+            modifier = Modifier.fillMaxSize()
+        )
+        return
+    }
 
     Column(
         modifier = modifier
@@ -128,37 +146,47 @@ fun SettingsScreen(
                     fontSize = 13.sp,
                     color = Color(0xFFB3BBC3)
                 )
-                // Nova opção: Login RodaCoop
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (rodaoopLogin) Color(0xFF1E252D) else Color(0xFF1B2128))
-                        .border(1.dp, if (rodaoopLogin) RoadYellow else Color(0xFF283039), RoundedCornerShape(16.dp))
-                        .clickable { rodaoopLogin = !rodaoopLogin }
-                        .padding(horizontal = 18.dp, vertical = 16.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = if (rodaoopLogin) "Desconectar RodaCoop" else "Login RodaCoop",
-                            fontFamily = Barlow,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp,
-                            color = RoadYellow
-                        )
-                        androidx.compose.material3.Icon(
-                            imageVector = if (rodaoopLogin) Icons.Rounded.Remove else Icons.Rounded.Login,
-                            contentDescription = null,
-                            tint = RoadYellow,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
-                // Fim da nova opção
             }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFF1B2128))
+                    .border(1.dp, Color(0xFF283039), RoundedCornerShape(16.dp))
+                    .clickable { showRodaCoopLogin = true }
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (hasRodaCoopCredentials) {
+                            "Credenciais RodaCoop salvas"
+                        } else {
+                            "Sem credenciais RodaCoop"
+                        },
+                        fontFamily = Barlow,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        color = RoadYellow
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "Toque para gerenciar",
+                        fontFamily = Barlow,
+                        fontSize = 11.sp,
+                        color = Color(0xFFB3BBC3)
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Rounded.Person,
+                    contentDescription = null,
+                    tint = RoadYellow,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -180,3 +208,4 @@ fun SettingsScreen(
             }
         }
     }
+}

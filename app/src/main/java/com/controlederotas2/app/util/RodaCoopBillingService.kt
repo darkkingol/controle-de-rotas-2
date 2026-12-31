@@ -1,4 +1,7 @@
-package com.controlederotas2.app.ui.roda_coop
+package com.controlederotas2.app.util
+
+import android.content.Context
+import kotlin.math.abs
 
 // Serviço simplificado - estrutura pronta para integração futura via HTTP
 // As chamadas HTTP reais serão implementadas em momento posterior
@@ -10,21 +13,21 @@ object RodaCoopBillingService {
     private const val LOGIN_URL = "https://canalcomunicacaorodacoop.com.br/Intranet/Login?act=3"
     private const val FATURAMENTO_URL = "https://canalcomunicacaorodacoop.com.br/Intranet/Pages/Gestao/rdCoop/FaturamentoCooperado"
 
-    // Credenciais (para ser substituído por SharedPreferences/SecureStorage em produção)
-    const val LOGIN = "Diego.almeida"
-    const val SENHA = "Di110.787"
+    // Credenciais nao ficam no codigo. Login futuro deve usar apenas
+    // configuracao local/segura informada pelo usuario.
 
     // Chaves SharedPreferences
     private const val PREF_LOGADO = "rodaoop_logado"
     private const val PREF_ULTIMA_ATUALIZACAO = "rodaoop_last_update"
     private const val PREF_FATURAMENTO_BRUTO = "rodaoop_billing_gross"
     private const val PREF_MES_BASE = "rodaoop_billing_month"
+    private const val PREF_LEMBRETE = "rodaoop_lembrete"
 
     // --- MÉTODOS SIMPLIFICADOS (placeholders) ---
 
     /** Verifica se há dados salvos (modo simulado) */
     fun hasRecentBilling(context: Context): Boolean {
-        SharedPrefs.getBoolean(context, PREF_ULTIMA_ATUALIZACAO, false)
+        return SharedPrefs.getBoolean(context, PREF_ULTIMA_ATUALIZACAO, false)
     }
 
     /** Salva dados do faturamento (modo simulado) */
@@ -35,6 +38,27 @@ object RodaCoopBillingService {
         SharedPrefs.setBoolean(context, PREF_LOGADO, true)
     }
 
+    /** Retorna faturamento bruto salvo */
+    fun getSavedGross(context: Context): Double {
+        return SharedPrefs.getDouble(context, PREF_FATURAMENTO_BRUTO, 0.0)
+    }
+
+    /** Retorna mês base salvo */
+    fun getSavedMonth(context: Context): String? {
+        val month = SharedPrefs.getString(context, PREF_MES_BASE, "")
+        return if (month.isNotEmpty()) month else null
+    }
+
+    /** Retorna se usuário marcou "lembrar" */
+    fun getRememberLogin(context: Context): Boolean {
+        return SharedPrefs.getBoolean(context, PREF_LEMBRETE, false)
+    }
+
+    /** Salva preferência de lembrar login */
+    fun setRememberLogin(context: Context, remember: Boolean) {
+        SharedPrefs.setBoolean(context, PREF_LEMBRETE, remember)
+    }
+
     /** Formata valor assinado */
     fun formatSignedValue(value: Double): String {
         val sign = when {
@@ -42,8 +66,8 @@ object RodaCoopBillingService {
             value < -0.005 -> "−"
             else -> ""
         }
-        val formatted = value.abs().toString().replace(".", ",")
-        "$signR$ $formatted"
+        val formatted = abs(value).toString().replace(".", ",")
+        return "$sign R\$ $formatted"
     }
 
     /** Status de comparação */
@@ -53,14 +77,13 @@ object RodaCoopBillingService {
 
     /** Compara faturamento local vs RodaCoop */
     fun compareBilling(mine: Double, rodaCoop: Double?): ComparisonState? {
-        rodaCoop?.let { roda ->
+        return rodaCoop?.let { roda ->
             val diff = roda - mine
-            return when {
+            when {
                 diff > 0.005 -> ComparisonState.MORE
                 diff < -0.005 -> ComparisonState.LESS
                 else -> ComparisonState.EQUAL
             }
         }
-        null
     }
 }

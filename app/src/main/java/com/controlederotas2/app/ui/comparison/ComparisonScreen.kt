@@ -1,8 +1,5 @@
 package com.controlederotas2.app.ui.comparison
 
-import android.content.Context
-import android.content.Intent
-import androidx.compose.animationfadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,79 +12,49 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.layout.size
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.ArrowDropUp
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.RefreshClock
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.FileProvider
-import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
-import com.controlederotas2.app.domain.ComparisonState
-import com.controlederotas2.app.domain.HistoryMonthSummary
-import com.controlederotas2.app.domain.HolidayDates
-import com.controlederotas2.app.domain.HolidayDatesType
-import com.controlederotas2.app.domain.HolidayDatesUtil
+import com.controlederotas2.app.domain.computeYearHistory
 import com.controlederotas2.app.domain.formatCurrency
 import com.controlederotas2.app.domain.formatInteger
 import com.controlederotas2.app.domain.formatKilometers
 import com.controlederotas2.app.domain.formatSignedCurrency
-import com.controlederotas2.app.domain.historyYears
-import com.controlederotas2.app.domain.monthDisplayName
+import com.controlederotas2.app.domain.holidayBonusAmount
+import com.controlederotas2.app.domain.isWorkDay
 import com.controlederotas2.app.ui.theme.Asphalt700
 import com.controlederotas2.app.ui.theme.Asphalt800
 import com.controlederotas2.app.ui.theme.Asphalt950
 import com.controlederotas2.app.ui.theme.Barlow
 import com.controlederotas2.app.ui.theme.BarlowCondensed
-import com.controlederotas2.app.ui.theme.Card
-import com.controlederotas2.app.ui.theme.Ink
 import com.controlederotas2.app.ui.theme.Lane
 import com.controlederotas2.app.ui.theme.Muted
 import com.controlederotas2.app.ui.theme.RoadYellow
-import com.controlederotas2.app.ui.roda_coop.RodaCoopBillingService
-import java.io.File
 import java.time.DayOfWeek
+import java.time.YearMonth
 
 private val ComparisonMuted = Color(0xFF8F99A3)
 private val ComparisonGreen = Color(0xFF1F8F55)
 private val ComparisonRed = Color(0xFFC9302C)
-private val ComparisonLine = Color(0xFFD8D2C5)
-private val ComparisonLabel = Color(0xFF8A8275)
 
 @Composable
 fun ComparisonScreen(
@@ -96,11 +63,32 @@ fun ComparisonScreen(
     billing: List<BillingRecord>,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val billingService = RodaCoopBillingService()
-    val hasRecentRodCoopBilling = billingService.hasRecentBilling(context)
-    val savedGross: Double = if (hasRecentRodCoopBilling) billingService.getSavedDouble(context, RodaCoopBillingService.PREF_FATURAMENTO_BRUTO) else 0.0
-    val savedMonth: String? = billingService.hasRecentBilling(context) ? billingService.getSavedString(context, RodaCoopBillingService.PREF_MES_BASE) : null
+    val year = YearMonth.now().year
+    val yearHistory = remember(trips, billing, year) {
+        computeYearHistory(trips, billing, year)
+    }
+    // Fonte unica real do ano: BillingRecord via computeYearHistory (sem fallback global).
+    val billingGross = yearHistory.billingGross
+
+    val yearTrips = remember(trips, year) {
+        trips.filter { it.isWorkDay() && it.date.year == year }
+    }
+    val localKm = yearHistory.totalKilometers.toDouble()
+    val billingKm = remember(billing, year) {
+        billing.filter { it.date.year == year }.takeIf { it.isNotEmpty() }
+            ?.sumOf { it.kilometers }
+    }
+    val localStops = yearHistory.totalStops.toDouble()
+    val billingStops = remember(billing, year) {
+        billing.filter { it.date.year == year }.takeIf { it.isNotEmpty() }
+            ?.sumOf { it.stops }?.toDouble()
+    }
+    val localHolidaySundayCount = remember(yearTrips) {
+        yearTrips.map { it.date }.distinct().count { date ->
+            date.dayOfWeek == DayOfWeek.SUNDAY ||
+                yearTrips.any { it.date == date && it.holidayBonusAmount() > 0.0 }
+        }
+    }
 
     Box(
         modifier = modifier
@@ -110,231 +98,212 @@ fun ComparisonScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .drawBehind {
-                    drawRect(color = Asphalt950)
-                    drawRect(
-                        brush = Brush.radialGradient(
-                            colors = listOf(RoadYellow.copy(alpha = 0.14f), Color.Transparent),
-                            center = Offset(size.width * 0.96f, 0f),
-                            radius = size.width * 0.95f
-                        )
-                    )
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(Color(0xFF101419), Asphalt950),
-                            endY = 420f
-                        )
-                    )
-                }
                 .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 90.dp)
         ) {
-            ComparisonTopBar(onOpenDrawer = onOpenDrawer)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Asphalt800)
+                        .border(1.dp, Asphalt700, RoundedCornerShape(12.dp))
+                        .clickable { onOpenDrawer() },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Menu,
+                        contentDescription = "Abrir menu",
+                        tint = Lane,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Text(
+                    text = "COMPARAÇÃO DE DADOS",
+                    fontFamily = BarlowCondensed,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 22.sp,
+                    color = RoadYellow
+                )
+            }
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
             ) {
-                // Título da comparação
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text: "COMPARAÇÃO DE DADOS",
-                        fontFamily: BarlowCondensed,
-                        fontWeight: FontWeight.ExtraBold,
-                        fontSize: 22.sp,
-                        letterSpacing: 0.5.sp,
-                        textAlign: TextAlign.Center,
-                        color: RoadYellow
+                Text(
+                    text = year.toString(),
+                    fontFamily = Barlow,
+                    fontSize = 12.sp,
+                    color = Muted,
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+
+                ComparisonCard {
+                    ComparisonDataRow(
+                        title = "Km",
+                        localValue = formatKilometers(localKm),
+                        rodaCoopValue = billingKm?.let { formatKilometers(it) } ?: "—",
+                        difference = billingKm?.let { it - localKm }
                     )
-                    Text(
-                        text: "v0.4.1",
-                        fontFamily: Barlow,
-                        fontSize: 11.sp,
-                        color: Muted
+                    ComparisonDataRow(
+                        title = "Paradas",
+                        localValue = formatInteger(localStops.toInt()),
+                        rodaCoopValue = billingStops?.let { formatInteger(it.toInt()) } ?: "—",
+                        difference = billingStops?.let { it - localStops }
+                    )
+                    ComparisonDataRow(
+                        title = "Valor",
+                        localValue = formatCurrency(yearHistory.gross),
+                        rodaCoopValue = billingGross?.let { formatCurrency(it) }
+                            ?: "Sem faturamento RodaCoop",
+                        difference = billingGross?.let { it - yearHistory.gross },
+                        differenceIsCurrency = true
+                    )
+                    ComparisonDataRow(
+                        title = "Feriados/Dom",
+                        localValue = localHolidaySundayCount.toString(),
+                        rodaCoopValue = "—",
+                        difference = null
                     )
                 }
 
-                // Cards de comparação individual
-                ComparisonKmValueStopCard(
-                    localTrips: trips,
-                    rodCoopGross: savedGross,
-                    rodCoopMonth: savedMonth,
-                    hasRodCoopData: hasRecentRodCoopBilling,
-                    onOpenMonth: { year, month -> /* navegação */ }
-                )
-
-                // Rodapé com informações adicionais
-                ComparisonFooter(context: context, hasRodCoopData: hasRecentRodCoopBilling && savedGross != 0)
+                billingGross?.let { gross ->
+                    val diff = gross - yearHistory.gross
+                    Text(
+                        text = "Diferença RodaCoop − local: " + formatSignedCurrency(diff),
+                        fontFamily = Barlow,
+                        fontSize = 13.sp,
+                        color = when {
+                            diff > 0.005 -> ComparisonGreen
+                            diff < -0.005 -> ComparisonRed
+                            else -> ComparisonMuted
+                        },
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun ComparisonKmValueStopCard(
-    localTrips: List<LocalTrip>,
-    rodCoopGross: Double,
-    rodCoopMonth: String?,
-    hasRodCoopData: Boolean,
-    onOpenMonth: (year: Int, month: Int) -> Unit
-) {
-    // Calcular dados locais
-    val localKm: Double = trips.sumOf { it.kilometers.toDouble() }
-    val localStops: Double = trips.sumOf { it.stops.toDouble() }
-    val localValue: Double = trips.sumOf { /* calculate value */ it.kilometers * 0.75 + it.stops * 0.30 }
-    // Simplified: using existing calculation
-    val localGross: Double = localKm * 0.75 + localStops * 0.30 + trips.size * 275.0
-
-    Card(
+private fun ComparisonCard(content: @Composable () -> Unit) {
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFF1E252D), Asphalt800)))
+            .background(Asphalt800)
             .border(1.dp, Asphalt700, RoundedCornerShape(16.dp))
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp)
-        ) {
-            // LINHA 1: Km
-            ComparisonDataRow(
-                icon: Icons.Rounded.Place,
-                title: "Km",
-                localValue: localKm.toInt(),
-                rodCoopValue: /* get from rodCoop data */ null,
-                difference: localKm - (null ?: 0),
-                showDifference: true,
-                color: ComparisonMuted
-            )
-
-            // LINHA 2: Paradas
-            ComparisonDataRow(
-                icon: Icons.Rounded.Place,
-                title: "Paradas",
-                localValue: localStops.toInt(),
-                rodCoopValue: /* get from rodCoop data */ null,
-                difference: localStops - (null ?: 0),
-                showDifference: true,
-                color: ComparisonMuted
-            )
-
-            // LINHA 3: Valor
-            ComparisonDataRow(
-                icon: Icons.Rounded.Add,
-                title: "Valor",
-                localValue: localGross.toDouble().formattedCurrency(),
-                rodCoopValue: savedGross > 0 ? savedGross.toCurrencyString() : "Sem faturamento RodaCoop",
-                difference: localGross - savedGross,
-                showDifference: hasRodCoopData,
-                color: ComparisonGreen
-            )
-
-            // LINHA 4: Feriado/Dom
-            ComparisonDataRow(
-                icon: Icons.Rounded.CalendarDay,
-                title: "Feriados/Dom",
-                localValue: /* count holidays and weekends from trips */ 0,
-                rodCoopValue: /* get from rodCoop data */ "—",
-                difference: 0,
-                showDifference: false,
-                color: ComparisonMuted
-            )
-        }
+        content()
     }
 }
 
 @Composable
 private fun ComparisonDataRow(
-    icon: androidx.compose.material3.Icon,
     title: String,
-    localValue: Any,
-    rodCoopValue: Any?,
-    difference: Double,
-    showDifference: Boolean,
-    color: Color
+    localValue: String,
+    rodaCoopValue: String,
+    difference: Double?,
+    differenceIsCurrency: Boolean = false
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)
+    // Duas linhas: titulo/local em cima; RodaCoop (peso 1, ellipsis) + diferenca embaixo.
+    // Valor longo nunca espreme nem sobrepoe os demais em tela estreita.
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalArrangement(Arrangement.SpaceBetween),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Ícone e título à esquerda
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    androidx.compose.material3.Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = color,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Text(
-                        text: title,
-                        fontFamily: Barlow,
-                        fontWeight: FontWeight.Bold,
-                        fontSize: 13.sp,
-                        color: color
-                    )
+            Text(
+                text = title,
+                fontFamily = Barlow,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                color = Lane,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = localValue,
+                fontFamily = BarlowCondensed,
+                fontSize = 15.sp,
+                color = Lane,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "RodaCoop: $rodaCoopValue",
+                fontFamily = BarlowCondensed,
+                fontSize = 14.sp,
+                color = ComparisonGreen,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            val diffText: String
+            val diffColor: Color
+            when {
+                difference == null -> {
+                    diffText = "—"
+                    diffColor = ComparisonMuted
                 }
-                // Valor local no meio
-                Text(
-                    text: when (localValue) {
-                        is Double -> localValue.formatCurrency()
-                        is Int -> localValue.toString()
-                        else -> title
-                    },
-                    fontFamily: BarlowCondensed,
-                    fontWeight: FontWeight.Normal,
-                    fontSize: 14.sp,
-                    color: color
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                // Diferença à direita (se showDifference for true)
-                if (showDifference) {
-                    Text(
-                        text: "${difference.formatSignedDifference()}",
-                        fontFamily: BarlowCondensed,
-                        fontWeight: FontWeight.Bold,
-                        fontSize: 12.sp,
-                        color: when (difference > 0) ComparisonGreen else ComparisonRed
-                    )
-                } else {
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text: "—",
-                        fontFamily: Barlow,
-                        fontSize: 12.sp,
-                        color: ComparisonMuted
-                    )
+                difference > 0.005 -> {
+                    diffText = if (differenceIsCurrency) {
+                        formatSignedCurrency(difference)
+                    } else {
+                        "+" + "%,.2f".format(java.util.Locale("pt", "BR"), difference)
+                    }
+                    diffColor = ComparisonGreen
+                }
+                difference < -0.005 -> {
+                    diffText = if (differenceIsCurrency) {
+                        formatSignedCurrency(difference)
+                    } else {
+                        "−" + "%,.2f".format(java.util.Locale("pt", "BR"), kotlin.math.abs(difference))
+                    }
+                    diffColor = ComparisonRed
+                }
+                else -> {
+                    diffText = "—"
+                    diffColor = ComparisonMuted
                 }
             }
-            // Valor do RodaCoop à direita
-            if (rodCoopValue != null) {
-                Text(
-                    text: rodCoopValue.toString(),
-                    fontFamily: BarlowCondensed,
-                    fontWeight: FontWeight.Normal,
-                    fontSize: 12.sp,
-                    color: ComparisonGreen
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-            }
+            Text(
+                text = diffText,
+                fontFamily = BarlowCondensed,
+                fontSize = 13.sp,
+                color = diffColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

@@ -50,6 +50,7 @@ import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
 import com.controlederotas2.app.data.TripDraft
+import com.controlederotas2.app.ui.comparison.ComparisonScreen
 import com.controlederotas2.app.ui.history.HistoryScreen
 import com.controlederotas2.app.ui.home.HomeScreen
 import com.controlederotas2.app.ui.theme.Barlow
@@ -231,6 +232,12 @@ fun AppShell(
                         tripsFilterMonth = "%04d-%02d".format(year, month)
                         sectionName = AppSection.VIAGENS.name
                     },
+                    modifier = Modifier.fillMaxSize()
+                )
+                AppSection.COMPARAR -> ComparisonScreen(
+                    onOpenDrawer = ::openDrawer,
+                    trips = trips,
+                    billing = billing,
                     modifier = Modifier.fillMaxSize()
                 )
                 AppSection.AJUSTES -> SettingsScreen(

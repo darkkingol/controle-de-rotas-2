@@ -2,7 +2,7 @@ package com.controlederotas2.app.ui.history
 
 import android.content.Context
 import android.content.Intent
-import androidx.compose.animationfadeIn
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,52 +22,35 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Place
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
-import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
-import com.controlederotas2.app.domain.ComparisonState
 import com.controlederotas2.app.domain.HistoryMonthSummary
-import com.controlederotas2.app.domain.YearHistory
 import com.controlederotas2.app.domain.buildMonthExcel
 import com.controlederotas2.app.domain.buildYearExcel
 import com.controlederotas2.app.domain.computeYearHistory
 import com.controlederotas2.app.domain.formatCurrency
-import com.controlederotas2.app.domain.formatInteger
-import com.controlederotas2.app.domain.formatKilometers
 import com.controlederotas2.app.domain.formatSignedCurrency
 import com.controlederotas2.app.domain.historyYears
 import com.controlederotas2.app.domain.monthDisplayName
@@ -76,18 +59,13 @@ import com.controlederotas2.app.ui.theme.Asphalt800
 import com.controlederotas2.app.ui.theme.Asphalt950
 import com.controlederotas2.app.ui.theme.Barlow
 import com.controlederotas2.app.ui.theme.BarlowCondensed
-import com.controlederotas2.app.ui.theme.Card
-import com.controlederotas2.app.ui.theme.Ink
 import com.controlederotas2.app.ui.theme.Lane
 import com.controlederotas2.app.ui.theme.Muted
 import com.controlederotas2.app.ui.theme.RoadYellow
 import java.io.File
-
-private val HistoryMuted = Color(0xFF8F99A3)
-private val HistoryGreen = Color(0xFF1F8F55)
-private val HistoryRed = Color(0xFFC9302C)
-private val HistoryLine = Color(0xFFD8D2C5)
-private val HistoryLabel = Color(0xFF8A8275)
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun HistoryScreen(
@@ -98,11 +76,55 @@ fun HistoryScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val billingService = RodaCoopBillingService()
-    val hasRodCoopData = billingService.hasRecentBilling(context)
-    val savedGross: Double = billingService.hasRecentBilling(context) &&
-        billingService.hasRecentBilling(context) ?
-        18000.0 : 0.0 // Dados simulados ou zero
+    val years = remember(trips, billing) { historyYears(trips, billing) }
+    var selectedYear by rememberSaveable { mutableStateOf(years.firstOrNull() ?: 2026) }
+    if (selectedYear !in years && years.isNotEmpty()) {
+        selectedYear = years.first()
+    }
+
+    val yearHistory = remember(trips, billing, selectedYear) {
+        computeYearHistory(trips, billing, selectedYear)
+    }
+    // Fonte unica (tela e exportacao): billing real do ano via computeYearHistory.
+    val effectiveBillingGross = yearHistory.billingGross
+    val billingDifference = yearHistory.billingDifference
+
+    val scope = rememberCoroutineScope()
+    var exportMessage by remember { mutableStateOf<String?>(null) }
+    var exportIsError by remember { mutableStateOf(false) }
+
+    fun shareExcel(name: String, buildBytes: () -> ByteArray) {
+        scope.launch {
+            exportMessage = null
+            try {
+                val uri = withContext(Dispatchers.IO) {
+                    val dir = File(context.cacheDir, "shared").apply { mkdirs() }
+                    val file = File(dir, name)
+                    file.writeBytes(buildBytes())
+                    FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        file
+                    )
+                }
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "application/vnd.ms-excel"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                context.startActivity(
+                    Intent.createChooser(intent, "Exportar Excel")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+                exportIsError = false
+                exportMessage = "Arquivo de exportação gerado."
+            } catch (e: Exception) {
+                exportIsError = true
+                exportMessage = "Falha ao exportar Excel. Tente novamente."
+                Toast.makeText(context, exportMessage, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     Box(
         modifier = modifier
@@ -112,27 +134,42 @@ fun HistoryScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .drawBehind {
-                    drawRect(color = Asphalt950)
-                    drawRect(
-                        brush = Brush.radialGradient(
-                            colors = listOf(RoadYellow.copy(alpha = 0.14f), Color.Transparent),
-                            center = Offset(size.width * 0.96f, 0f),
-                            radius = size.width * 0.95f
-                        )
-                    )
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(Color(0xFF101419), Asphalt950),
-                            endY = 420f
-                        )
-                    )
-                }
                 .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 90.dp)
         ) {
-            HistoryTopBar(onOpenDrawer = onOpenDrawer)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Asphalt800)
+                        .border(1.dp, Asphalt700, RoundedCornerShape(12.dp))
+                        .clickable { onOpenDrawer() },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Menu,
+                        contentDescription = "Abrir menu",
+                        tint = Lane,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Text(
+                    text = "Histórico",
+                    fontFamily = BarlowCondensed,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 24.sp,
+                    color = Lane
+                )
+            }
 
             Column(
                 modifier = Modifier
@@ -146,8 +183,24 @@ fun HistoryScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable {
+                                val index = years.indexOf(selectedYear)
+                                if (index in 0 until years.lastIndex) selectedYear = years[index + 1]
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronLeft,
+                            contentDescription = "Ano anterior",
+                            tint = if (years.indexOf(selectedYear) < years.lastIndex) Lane else Muted,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    }
                     Text(
-                        text = "2026",
+                        text = selectedYear.toString(),
                         modifier = Modifier.width(52.dp),
                         textAlign = TextAlign.Center,
                         fontFamily = BarlowCondensed,
@@ -156,28 +209,35 @@ fun HistoryScreen(
                         letterSpacing = 0.6.sp,
                         color = Lane
                     )
-                    androidx.compose.material3.Button(
-                        onClick = {},
-                        modifier = Modifier.align(Alignment.CenterEnd).padding(4.dp),
-                        content = {
-                            androidx.compose.material3.Text(
-                                text = "ATR",
-                                fontFamily = BarlowCondensed,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp,
-                                color = RoadYellow
-                            )
-                        }
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable {
+                                val index = years.indexOf(selectedYear)
+                                if (index > 0) selectedYear = years[index - 1]
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronRight,
+                            contentDescription = "Ano seguinte",
+                            tint = if (years.indexOf(selectedYear) > 0) Lane else Muted,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    }
                 }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(34.dp)
+                        .height(48.dp)
                         .clip(RoundedCornerShape(11.dp))
                         .background(Asphalt800)
                         .border(1.dp, Asphalt700, RoundedCornerShape(11.dp))
-                        .padding(horizontal = 5.dp),
+                        .clickable {
+                            shareExcel("historico-$selectedYear.xls") { buildYearExcel(yearHistory) }
+                        }
+                        .padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -189,23 +249,54 @@ fun HistoryScreen(
                         letterSpacing = 0.8.sp,
                         color = RoadYellow
                     )
+                    Icon(
+                        imageVector = Icons.Rounded.Download,
+                        contentDescription = "Exportar ano",
+                        tint = RoadYellow,
+                        modifier = Modifier.size(16.dp)
+                    )
                 }
 
-                YearSummaryCard(
-                    gross = savedGross,
-                    expenses = savedGross * 0.3,
-                    net = savedGross * 0.7,
-                    tripCount = trips.size,
-                    totalKilometers = trips.sumOf { it.kilometers },
-                    totalStops = trips.sumOf { it.stops },
-                    billingGross = if (hasRodCoopData) 15000.0 else 0.0,
-                    billingDifference = if (hasRodCoopData) ComparisonState.LESS else null
-                )
+                exportMessage?.let { text ->
+                    Text(
+                        text = text,
+                        fontFamily = Barlow,
+                        fontSize = 12.sp,
+                        color = if (exportIsError) RoadYellow else Lane,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Asphalt800)
+                        .border(1.dp, Asphalt700, RoundedCornerShape(16.dp))
+                        .padding(horizontal = 18.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    HistoryLine("Bruto", formatCurrency(yearHistory.gross))
+                    HistoryLine("Despesas", formatCurrency(yearHistory.expenses))
+                    HistoryLine("Líquido", formatCurrency(yearHistory.net))
+                    HistoryLine("Viagens", yearHistory.tripCount.toString())
+                    HistoryLine("Km", yearHistory.totalKilometers.toString())
+                    HistoryLine("Paradas", yearHistory.totalStops.toString())
+                    HistoryLine(
+                        "RodaCoop",
+                        effectiveBillingGross?.let { formatCurrency(it) } ?: "—"
+                    )
+                    billingDifference?.let {
+                        HistoryLine("Diferença", formatSignedCurrency(it.difference))
+                    }
+                }
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 2.dp, bottom = 6.dp)
+                        .padding(top = 14.dp, bottom = 6.dp)
                         .padding(horizontal = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -223,60 +314,107 @@ fun HistoryScreen(
                         fontFamily = Barlow,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 9.sp,
-                        color = HistoryMuted
+                        color = Muted
                     )
-                },
+                }
 
-                // Se tem dado do RodaCoop, mostrar indicação
-                if (hasRodCoopData) {
-                    // Linha indicando que dado está disponível
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                        horizontalArrangement = androidx.compose.foundation.Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = "RodaCoop ${RodaCoopBillingService.formatSignedValue(savedGross)}",
-                            fontFamily = BarlowCondensed,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            color = Lane
-                       )
-                        Text(
-                            text = "• Dados recentes",
-                            fontFamily = Barlow,
-                            fontSize = 11.sp,
-                            color = HistoryMuted
-                        )
-                    }
-                    // Cards mensais com indicação RodaCoop
-                    // ... (cards simplificados)
+                if (yearHistory.months.isEmpty()) {
                     Text(
-                        text = "Total geral (local + RodaCoop): ${RodaCoopBillingService.formatSignedValue(savedGross)}",
+                        text = "Nenhuma viagem neste ano.",
                         fontFamily = Barlow,
                         fontSize = 13.sp,
-                        color = Lane
+                        color = Muted,
+                        modifier = Modifier.padding(vertical = 8.dp)
                     )
                 } else {
-                    // Estado sem dado RodaCoop - mostrar cards normais
-                    // ... cards normais seriam aqui
-                    // Por enquanto, mensagem indicativa
-                    androidx.compose.material3.SnackbarHost(
-                        scaffoldState = null
-                    ) { snackbar ->
-                        androidx.compose.material3.Snackbar(
-                            text = {
-                                androidx.compose.material3.Text(
-                                    text = "Integração RodaCoop - Dados em carregamento. Verifique configurações.",
-                                    fontFamily = Barlow,
-                                    fontSize = 12.sp
-                                )
+                    yearHistory.months.forEach { summary ->
+                        MonthRow(
+                            summary = summary,
+                            onClick = { onOpenMonth(summary.month.year, summary.month.monthValue) },
+                            onExport = {
+                                shareExcel("historico-${summary.month}.xls") {
+                                    buildMonthExcel(summary, trips)
+                                }
                             }
                         )
                     }
                 }
-
-                Spacer(modifier = Modifier.height(10.dp))
             }
+        }
+    }
+}
+
+@Composable
+private fun HistoryLine(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(text = label, fontFamily = Barlow, fontSize = 13.sp, color = Muted)
+        Text(
+            text = value,
+            fontFamily = BarlowCondensed,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            color = Lane
+        )
+    }
+}
+
+@Composable
+private fun MonthRow(
+    summary: HistoryMonthSummary,
+    onClick: () -> Unit,
+    onExport: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Asphalt800)
+            .border(1.dp, Asphalt700, RoundedCornerShape(12.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "${monthDisplayName(summary.month.monthValue)} ${summary.month.year}",
+                fontFamily = BarlowCondensed,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                color = Lane
+            )
+            Text(
+                text = "${summary.tripCount} viagens · ${summary.totalKilometers} km · " +
+                    formatCurrency(summary.net),
+                fontFamily = Barlow,
+                fontSize = 11.sp,
+                color = Muted
+            )
+            summary.billingGross?.let { billingGross ->
+                Text(
+                    text = "RodaCoop ${formatCurrency(billingGross)}",
+                    fontFamily = Barlow,
+                    fontSize = 11.sp,
+                    color = RoadYellow
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clickable { onExport() },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Download,
+                contentDescription = "Exportar mês",
+                tint = RoadYellow,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

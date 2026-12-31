@@ -18,4 +18,9 @@ enum class AppSection(val label: String, val icon: ImageVector) {
     AJUSTES("Ajustes", Icons.Rounded.Settings)
 }
 
-val bottomBarSections = listOf(AppSection.INICIO, AppSection.VIAGENS, AppSection.RECIBOS)
+val bottomBarSections = listOf(
+    AppSection.INICIO,
+    AppSection.VIAGENS,
+    AppSection.HISTORICO,
+    AppSection.COMPARAR
+)
