@@ -50,7 +50,9 @@ import com.controlederotas2.app.R
 import com.controlederotas2.app.data.BillingRecord
 import com.controlederotas2.app.data.LocalTrip
 import com.controlederotas2.app.data.TripDraft
+import com.controlederotas2.app.data.remote.PortalTrip
 import com.controlederotas2.app.ui.comparison.ComparisonScreen
+import com.controlederotas2.app.ui.comparison.ComparisonUiState
 import com.controlederotas2.app.ui.history.HistoryScreen
 import com.controlederotas2.app.ui.home.HomeScreen
 import com.controlederotas2.app.ui.theme.Barlow
@@ -72,6 +74,10 @@ fun AppShell(
     onClearDraft: () -> Unit,
     versionName: String,
     onCheckUpdate: () -> Unit,
+    comparisonUiState: ComparisonUiState,
+    onSyncComparison: () -> Unit,
+    onApproveComparison: (PortalTrip) -> Unit,
+    onClearComparisonMessage: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var sectionName by rememberSaveable { mutableStateOf(AppSection.INICIO.name) }
@@ -238,6 +244,10 @@ fun AppShell(
                     onOpenDrawer = ::openDrawer,
                     trips = trips,
                     billing = billing,
+                    uiState = comparisonUiState,
+                    onSync = onSyncComparison,
+                    onApprove = onApproveComparison,
+                    onClearMessage = onClearComparisonMessage,
                     modifier = Modifier.fillMaxSize()
                 )
                 AppSection.AJUSTES -> SettingsScreen(

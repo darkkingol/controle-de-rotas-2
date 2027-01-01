@@ -37,5 +37,11 @@ data class BillingRecord(
     val total: Double,
     val domFeriado: Double? = null,
     val incentive: Double? = null,
-    val routeNumber: String? = null
+    val routeNumber: String? = null,
+    val portalHandle: Long? = null,
+    val situacao: String? = null,
+    val quinzena: String? = null,
+    val operacao: String? = null,
+    val tipoViagem: String? = null,
+    val apuradoEm: String? = null
 )

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,8 @@ import com.controlederotas2.app.ui.theme.Barlow
 import com.controlederotas2.app.ui.theme.BarlowCondensed
 import com.controlederotas2.app.ui.theme.RoadYellow
 import com.controlederotas2.app.util.RodaCoopCredentialStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun SettingsScreen(
@@ -48,9 +51,16 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     var showRodaCoopLogin by remember { mutableStateOf(false) }
-    // Recalcula ao voltar da tela de credenciais (sem afirmar login/conexao real).
-    val hasRodaCoopCredentials = remember(showRodaCoopLogin) {
-        RodaCoopCredentialStore.hasCredentials(context)
+    // Recalcula ao voltar da tela de credenciais; decrypt/keystore fora da main.
+    var hasRodaCoopCredentials by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(showRodaCoopLogin) {
+        hasRodaCoopCredentials = if (showRodaCoopLogin) {
+            null
+        } else {
+            withContext(Dispatchers.IO) {
+                RodaCoopCredentialStore.hasCredentials(context)
+            }
+        }
     }
 
     if (showRodaCoopLogin) {
@@ -161,10 +171,10 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (hasRodaCoopCredentials) {
-                            "Credenciais RodaCoop salvas"
-                        } else {
-                            "Sem credenciais RodaCoop"
+                        text = when (hasRodaCoopCredentials) {
+                            true -> "Credenciais RodaCoop salvas"
+                            false -> "Sem credenciais RodaCoop"
+                            null -> "Verificando credenciais RodaCoop..."
                         },
                         fontFamily = Barlow,
                         fontWeight = FontWeight.Bold,

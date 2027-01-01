@@ -19,6 +19,7 @@ import com.controlederotas2.app.auth.SupabaseAuthRepository
 import com.controlederotas2.app.data.TripRepository
 import io.github.jan.supabase.auth.auth
 import com.controlederotas2.app.data.local.AppDatabase
+import com.controlederotas2.app.ui.comparison.ComparisonViewModel
 import com.controlederotas2.app.ui.login.LoginScreen
 import com.controlederotas2.app.ui.login.SessionLoadingScreen
 import com.controlederotas2.app.ui.shell.AppShell
@@ -82,6 +83,10 @@ private fun ControleDeRotasRoot() {
             val trips by tripsViewModel.trips.collectAsStateWithLifecycle()
             val draftState by tripsViewModel.draftState.collectAsStateWithLifecycle()
             val billing by tripsViewModel.billing.collectAsStateWithLifecycle()
+            val comparisonViewModel: ComparisonViewModel = viewModel(
+                factory = ComparisonViewModel.factory(tripRepository, context)
+            )
+            val comparisonUiState by comparisonViewModel.uiState.collectAsStateWithLifecycle()
             val userId = remember { runCatching { SupabaseConfig.client.auth.currentUserOrNull()?.id }.getOrNull() }
             LaunchedEffect(userId) {
                 if (!userId.isNullOrBlank()) {
@@ -100,7 +105,11 @@ private fun ControleDeRotasRoot() {
                     onSaveDraft = tripsViewModel::saveDraft,
                     onClearDraft = tripsViewModel::clearDraft,
                     versionName = BuildConfig.VERSION_NAME,
-                    onCheckUpdate = updateViewModel::checkNow
+                    onCheckUpdate = updateViewModel::checkNow,
+                    comparisonUiState = comparisonUiState,
+                    onSyncComparison = comparisonViewModel::syncFromPortal,
+                    onApproveComparison = comparisonViewModel::approveTrip,
+                    onClearComparisonMessage = comparisonViewModel::clearMessage
                 )
                 UpdateDialog(
                     state = updateState,

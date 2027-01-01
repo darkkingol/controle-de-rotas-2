@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Comparação por viagem — mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #06080a;
+    padding: 28px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #F7F5EF;
+  }
+  .stage { display: flex; gap: 28px; align-items: flex-start; }
+  .phone {
+    width: 412px;
+    background: #0C0F12;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid #283039;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    position: relative;
+    padding-bottom: 68px;
+  }
+  .statusbar { height: 26px; display:flex; align-items:center; justify-content:space-between; padding: 0 18px; font-size: 11px; color: #B3BBC3; }
+  .header { height: 58px; padding: 0 16px; display:flex; align-items:center; gap:12px; }
+  .menu-btn { width:38px; height:38px; border-radius:12px; background:#1B2128; border:1px solid #283039; display:flex; align-items:center; justify-content:center; color:#F7F5EF; font-size:16px; }
+  .title { font-size:22px; font-weight:900; letter-spacing:.3px; color:#FFC72C; font-stretch: condensed; }
+  .content { padding: 0 16px; }
+  .yearbar { display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; }
+  .year { font-size:18px; font-weight:900; color:#F7F5EF; letter-spacing:.6px; }
+  .chev { width:48px; height:48px; display:flex; align-items:center; justify-content:center; color:#F7F5EF; font-size:26px; }
+  .chev.dim { color:#5F6770; }
+  .syncrow { display:flex; align-items:center; justify-content:space-between; margin-bottom: 6px; }
+  .sync { height:44px; border-radius:11px; background:#1B2128; border:1px solid #283039; padding:0 14px; display:flex; align-items:center; gap:8px; color:#FFC72C; font-size:11px; font-weight:800; letter-spacing:.8px; }
+  .sync-ok { font-size:11px; color:#7FD6A4; }
+  .summary { display:flex; gap:8px; margin: 10px 0 14px; }
+  .pill { flex:1; background:#13171C; border:1px solid #283039; border-radius:12px; padding:10px 12px; }
+  .pill .k { font-size:9px; color:#8F99A3; letter-spacing:.7px; text-transform:uppercase; font-weight:700; }
+  .pill .v { font-size:15px; font-weight:800; margin-top:3px; color:#F7F5EF; }
+  .pill .v.red { color:#E05D5D; }
+  .pill .v.green { color:#3FBF7F; }
+  .card { background:#1B2128; border:1px solid #283039; border-radius:16px; padding:14px 14px 12px; margin-bottom:12px; }
+  .card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .date { font-size:16px; font-weight:800; color:#F7F5EF; }
+  .sub { font-size:11px; color:#8F99A3; margin-top:2px; }
+  .badge { font-size:10px; font-weight:800; letter-spacing:.4px; padding:5px 8px; border-radius:999px; white-space:nowrap; }
+  .badge.pending { background:#3A2E0E; color:#FFC72C; border:1px solid #6B5414; }
+  .badge.approved { background:#123323; color:#7FD6A4; border:1px solid #1F6042; }
+  .badge.local { background:#2A3138; color:#B3BBC3; border:1px solid #3A444F; }
+  .cols { display:grid; grid-template-columns: 62px 1fr 1fr 1fr; row-gap:6px; column-gap:8px; align-items:center; }
+  .cols .h { font-size:9px; letter-spacing:.6px; color:#8F99A3; text-transform:uppercase; font-weight:700; }
+  .cols .lab { font-size:11px; color:#8F99A3; }
+  .cols .val { font-size:13px; font-weight:700; color:#F7F5EF; text-align:right; font-variant-numeric: tabular-nums; }
+  .cols .val.rc { color:#FFC72C; }
+  .cols .diff { font-size:12px; font-weight:800; text-align:right; font-variant-numeric: tabular-nums; }
+  .diff.neg { color:#E05D5D; }
+  .diff.pos { color:#3FBF7F; }
+  .diff.zero { color:#8F99A3; }
+  .divider { height:1px; background:#283039; margin:10px 0 8px; }
+  .actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .warn { font-size:10px; color:#8F99A3; line-height:1.35; }
+  .btn { border:none; border-radius:10px; padding:11px 14px; font-size:11px; font-weight:900; letter-spacing:.6px; cursor:pointer; white-space:nowrap; }
+  .btn.approve { background:#FFC72C; color:#14181C; }
+  .btn.disabled { background:#2A3138; color:#8F99A3; }
+  .route { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .route-chip { font-size:10px; color:#B3BBC3; background:#13171C; border:1px solid #283039; border-radius:8px; padding:5px 7px; }
+  .empty { font-size:11px; color:#8F99A3; margin-top:8px; }
+  .bottombar { position:absolute; left:0; right:0; bottom:0; height:64px; background:#0F1317; border-top:1px solid #1F262E; display:flex; align-items:center; justify-content:space-around; padding:0 22px; }
+  .tab { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; color:#8F99A3; font-weight:700; }
+  .tab.active { color:#FFC72C; }
+  .tab .ico { width:44px; height:28px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:13px; color:#8F99A3; }
+  .tab.active .ico { background:linear-gradient(#FFD24A,#FFC72C); color:#14181C; }
+  .overlay { position:absolute; inset:0; background:rgba(0,0,0,.66); display:flex; align-items:center; justify-content:center; padding:22px; z-index:5; }
+  .dialog { width:100%; background:#1B2128; border:1px solid #283039; border-radius:18px; padding:18px; }
+  .dialog h3 { font-size:17px; color:#FFC72C; margin-bottom:8px; }
+  .dialog p { font-size:12px; line-height:1.55; color:#D8DDE2; }
+  .dialog .warnbox { background:#3A1717; border:1px solid #7A2B2B; color:#FFB4B4; border-radius:10px; padding:10px; font-size:11px; line-height:1.45; margin:12px 0; }
+  .dialog .kv { display:flex; justify-content:space-between; font-size:12px; padding:5px 0; color:#B3BBC3; border-bottom:1px solid #283039; }
+  .dialog .kv b { color:#F7F5EF; }
+  .dialog .btns { display:flex; gap:10px; margin-top:16px; }
+  .dialog .btns .btn { flex:1; }
+  .btn.cancel { background:#2A3138; color:#F7F5EF; }
+  .caption { margin-top: 12px; font-size: 12px; color: #8F99A3; text-align: center; }
+  .phone-label { text-align:center; color:#8F99A3; font-size:11px; margin-bottom:8px; letter-spacing:.8px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div>
+    <div class="phone-label">Tela — Comparação por viagem</div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▲ ▮▮▮</span></div>
+      <div class="header">
+        <div class="menu-btn">☰</div>
+        <div class="title">COMPARAÇÃO</div>
+      </div>
+      <div class="content">
+        <div class="yearbar">
+          <div class="chev dim">‹</div>
+          <div class="year">2026</div>
+          <div class="chev">›</div>
+        </div>
+        <div class="syncrow">
+          <div class="sync">↻ ATUALIZAR RODACOOP</div>
+          <div class="sync-ok">Atualizado 09:41</div>
+        </div>
+
+        <div class="summary">
+          <div class="pill"><div class="k">Local</div><div class="v">R$ 1.284,60</div></div>
+          <div class="pill"><div class="k">RodaCoop</div><div class="v" style="color:#FFC72C">R$ 1.203,18</div></div>
+          <div class="pill"><div class="k">Diferença</div><div class="v red">−R$ 81,42</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="date">29/12/2026 · Curitiba</div>
+              <div class="sub">Rota 500521435 · DISTRIBUICAO</div>
+            </div>
+            <div class="badge pending">AG COOPERADO</div>
+          </div>
+          <div class="cols">
+            <div class="h"></div><div class="h" style="text-align:right">Local</div><div class="h" style="text-align:right">RodaCoop</div><div class="h" style="text-align:right">Dif.</div>
+            <div class="lab">Valor</div><div class="val">R$ 356,30</div><div class="val rc">R$ 294,39</div><div class="diff neg">−R$ 61,91</div>
+            <div class="lab">Km</div><div class="val">180</div><div class="val rc">0</div><div class="diff neg">−180,00</div>
+            <div class="lab">Paradas</div><div class="val">62</div><div class="val rc">62</div><div class="diff zero">0,00</div>
+          </div>
+          <div class="divider"></div>
+          <div class="actions">
+            <div class="warn">Aprovação no portal é irreversível.</div>
+            <button class="btn approve">APROVAR NO PORTAL</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="date">28/12/2026 · São José</div>
+              <div class="sub">Rota 499883322 · DISTRIBUICAO</div>
+            </div>
+            <div class="badge approved">APROVADO</div>
+          </div>
+          <div class="cols">
+            <div class="h"></div><div class="h" style="text-align:right">Local</div><div class="h" style="text-align:right">RodaCoop</div><div class="h" style="text-align:right">Dif.</div>
+            <div class="lab">Valor</div><div class="val">R$ 309,79</div><div class="val rc">R$ 309,79</div><div class="diff zero">R$ 0,00</div>
+            <div class="lab">Km</div><div class="val">84</div><div class="val rc">84</div><div class="diff zero">0,00</div>
+            <div class="lab">Paradas</div><div class="val">34</div><div class="val rc">34</div><div class="diff zero">0,00</div>
+          </div>
+          <div class="divider"></div>
+          <div class="actions">
+            <div class="warn">Aprovado em 30/12/2026 15:28 · Ag Faturamento</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="date">27/12/2026 · Colombo</div>
+              <div class="sub">Viagem registrada no app</div>
+            </div>
+            <div class="badge local">SEM REGISTRO RODACOOP</div>
+          </div>
+          <div class="cols">
+            <div class="h"></div><div class="h" style="text-align:right">Local</div><div class="h" style="text-align:right">RodaCoop</div><div class="h" style="text-align:right">Dif.</div>
+            <div class="lab">Valor</div><div class="val">R$ 393,45</div><div class="val rc">—</div><div class="diff zero">—</div>
+            <div class="lab">Km</div><div class="val">142</div><div class="val rc">—</div><div class="diff zero">—</div>
+            <div class="lab">Paradas</div><div class="val">48</div><div class="val rc">—</div><div class="diff zero">—</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="bottombar">
+        <div class="tab"><div class="ico">⌂</div>Início</div>
+        <div class="tab"><div class="ico">▤</div>Viagens</div>
+        <div class="tab"><div class="ico">▦</div>Histórico</div>
+        <div class="tab active"><div class="ico">⇄</div>Comparar</div>
+      </div>
+    </div>
+    <div class="caption">Cards por data · diferenças com sinal e cor</div>
+  </div>
+
+  <div>
+    <div class="phone-label">Confirmação de aprovação</div>
+    <div class="phone" style="min-height:760px">
+      <div class="statusbar"><span>9:41</span><span>▲ ▮▮▮</span></div>
+      <div class="header">
+        <div class="menu-btn">☰</div>
+        <div class="title">COMPARAÇÃO</div>
+      </div>
+      <div class="overlay" style="position:absolute; top:84px; bottom:0; left:0; right:0; height:auto;">
+        <div class="dialog">
+          <h3>Aprovar viagem no portal?</h3>
+          <p>Confira os dados antes de confirmar. A aprovação será enviada agora para a RodaCoop.</p>
+          <div style="margin-top:12px">
+            <div class="kv"><span>Data</span><b>29/12/2026</b></div>
+            <div class="kv"><span>Rota</span><b>500521435</b></div>
+            <div class="kv"><span>Valor RodaCoop</span><b>R$ 294,39</b></div>
+            <div class="kv"><span>Situação</span><b>Ag Cooperado</b></div>
+          </div>
+          <div class="warnbox">Atenção! Após aprovar o faturamento, não será mais possível alterar as informações no portal RodaCoop.</div>
+          <div class="btns">
+            <button class="btn cancel">CANCELAR</button>
+            <button class="btn approve">CONFIRMAR APROVAÇÃO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Ação irreversível exige confirmação explícita</div>
+  </div>
+</div>
+</body>
+</html>

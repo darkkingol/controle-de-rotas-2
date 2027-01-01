@@ -22,9 +22,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +44,9 @@ import com.controlederotas2.app.ui.theme.Lane
 import com.controlederotas2.app.ui.theme.Muted
 import com.controlederotas2.app.ui.theme.RoadYellow
 import com.controlederotas2.app.util.RodaCoopCredentialStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun RodaCoopLoginScreen(
@@ -49,20 +54,29 @@ fun RodaCoopLoginScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     // Estado em memoria apenas: senha nunca vai para savedState.
-    var username by remember {
-        mutableStateOf((RodaCoopCredentialStore.getUsername(context) ?: "").trim())
-    }
-    var senha by remember {
-        mutableStateOf(RodaCoopCredentialStore.getPassword(context) ?: "")
-    }
-    // Avaliado DEPOIS do decrypt acima: se estava corrompido, o decrypt ja limpou
-    // o cofre e LIMPAR fica desabilitado (nao deixar habilitado em cofre vazio).
-    var hasSaved by remember {
-        mutableStateOf(RodaCoopCredentialStore.hasStoredEntries(context))
-    }
+    var username by remember { mutableStateOf("") }
+    var senha by remember { mutableStateOf("") }
+    var hasSaved by remember { mutableStateOf(false) }
+    var credentialsLoaded by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var isError by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        // Decrypt/keystore fora da main; avaliado DEPOIS do decrypt: se estava
+        // corrompido, o decrypt ja limpou o cofre e LIMPAR fica desabilitado.
+        val loaded = withContext(Dispatchers.IO) {
+            val savedUser = (RodaCoopCredentialStore.getUsername(context) ?: "").trim()
+            val savedPassword = RodaCoopCredentialStore.getPassword(context) ?: ""
+            val stored = RodaCoopCredentialStore.hasStoredEntries(context)
+            Triple(savedUser, savedPassword, stored)
+        }
+        username = loaded.first
+        senha = loaded.second
+        hasSaved = loaded.third
+        credentialsLoaded = true
+    }
 
     fun showFeedback(text: String, error: Boolean) {
         message = text
@@ -119,6 +133,7 @@ fun RodaCoopLoginScreen(
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
+                enabled = credentialsLoaded,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -133,6 +148,7 @@ fun RodaCoopLoginScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 keyboardActions = KeyboardActions(onDone = { }),
                 singleLine = true,
+                enabled = credentialsLoaded,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -147,25 +163,35 @@ fun RodaCoopLoginScreen(
 
             Button(
                 onClick = {
-                    when {
-                        username.isBlank() || senha.isBlank() -> showFeedback(
+                    if (username.isBlank() || senha.isBlank()) {
+                        showFeedback(
                             "Informe usuário/e-mail e senha.",
                             error = true
                         )
-                        RodaCoopCredentialStore.save(context, username.trim(), senha) -> {
-                            username = username.trim()
-                            hasSaved = true
-                            showFeedback(
-                                "Credenciais salvas com segurança no aparelho",
-                                error = false
-                            )
+                    } else {
+                        val userToSave = username.trim()
+                        val passwordToSave = senha
+                        scope.launch {
+                            val saved = withContext(Dispatchers.IO) {
+                                RodaCoopCredentialStore.save(context, userToSave, passwordToSave)
+                            }
+                            if (saved) {
+                                username = userToSave
+                                hasSaved = true
+                                showFeedback(
+                                    "Credenciais salvas com segurança no aparelho",
+                                    error = false
+                                )
+                            } else {
+                                showFeedback(
+                                    "Não foi possível salvar as credenciais neste aparelho.",
+                                    error = true
+                                )
+                            }
                         }
-                        else -> showFeedback(
-                            "Não foi possível salvar as credenciais neste aparelho.",
-                            error = true
-                        )
                     }
                 },
+                enabled = credentialsLoaded,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
@@ -180,13 +206,17 @@ fun RodaCoopLoginScreen(
 
             OutlinedButton(
                 onClick = {
-                    RodaCoopCredentialStore.clear(context)
-                    hasSaved = false
-                    username = ""
-                    senha = ""
-                    showFeedback("Credenciais removidas deste aparelho.", error = false)
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            RodaCoopCredentialStore.clear(context)
+                        }
+                        hasSaved = false
+                        username = ""
+                        senha = ""
+                        showFeedback("Credenciais removidas deste aparelho.", error = false)
+                    }
                 },
-                enabled = hasSaved,
+                enabled = credentialsLoaded && hasSaved,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(

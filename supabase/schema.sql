@@ -45,10 +45,28 @@ create table if not exists public.billing_records (
   dom_feriado double precision,
   incentive double precision,
   route_number text,
+  portal_handle bigint,
+  situacao text,
+  quinzena text,
+  operacao text,
+  tipo_viagem text,
+  apurado_em text,
   updated_at timestamptz not null default now()
 );
 
 create index if not exists billing_records_user_date_idx on public.billing_records (user_id, date desc);
+
+-- Remove duplicatas antigas do mesmo portal_handle antes de criar o indice unico.
+delete from public.billing_records a
+using public.billing_records b
+where a.user_id = b.user_id
+  and a.portal_handle is not null
+  and a.portal_handle = b.portal_handle
+  and a.id < b.id;
+
+-- NULLs sao distintos no Postgres: varias linhas sem handle continuam permitidas.
+create unique index if not exists billing_records_user_handle_uidx
+  on public.billing_records (user_id, portal_handle);
 
 alter table public.trips enable row level security;
 alter table public.trip_drafts enable row level security;
